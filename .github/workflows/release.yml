@@ -83,7 +83,8 @@ jobs:
 
   macos:
     needs: version
-    runs-on: macos-latest
+    # Apple silicon runners can be too busy to start; Intel ones build the same universal app.
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
