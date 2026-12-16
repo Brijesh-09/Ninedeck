@@ -60,6 +60,29 @@ workflow. It needs no extra hardware and no account, and everything stays on the
   - atomic writes and a backup
   - a corrupt file is kept aside and NumDeck falls back to the backup instead of losing data
 
+## Install
+
+| System | Download | From a terminal |
+| --- | --- | --- |
+| Windows | [NumDeck-Setup.exe](https://github.com/Brijesh-09/Numdeck/releases/latest/download/NumDeck-Setup.exe) (no admin rights), or the single-file [NumDeck.exe](https://github.com/Brijesh-09/Numdeck/releases/latest/download/NumDeck.exe) | Scoop, below |
+| macOS | [NumDeck-macOS.zip](https://github.com/Brijesh-09/Numdeck/releases/latest/download/NumDeck-macOS.zip) | Homebrew, below |
+
+```powershell
+scoop bucket add numdeck https://github.com/Brijesh-09/Numdeck
+scoop install numdeck/numdeck
+```
+
+```bash
+brew tap brijesh-09/numdeck https://github.com/Brijesh-09/Numdeck
+brew install --cask brijesh-09/numdeck/numdeck
+```
+
+The builds aren't signed by a known publisher yet. On Windows, SmartScreen may ask you to choose
+More info › Run anyway. On macOS, open NumDeck once, then choose Open Anyway in System Settings ›
+Privacy & Security. Each release lists its checksums in `SHA256SUMS.txt`.
+
+Publishing a release is described in [docs/releasing.md](docs/releasing.md).
+
 ## Requirements
 
 | For | You need |
@@ -167,7 +190,8 @@ open it, and allow it under System Settings › Privacy & Security › Accessibi
 notices the permission within a couple of seconds, so it needs no restart.
 
 - The build is only ad-hoc signed. Downloaded copies are blocked by Gatekeeper until you
-  right-click › Open, or sign and notarize them with a Developer ID.
+  choose Open Anyway in System Settings › Privacy & Security, or sign and notarize them with a
+  Developer ID.
 - Every rebuild changes the signature, so macOS may ask for Accessibility again. If the keypad
   stops working after a rebuild, remove NumDeck from the Accessibility list and add it again.
 - `wails dev` works for UI work, but notifications need the `.app` bundle.

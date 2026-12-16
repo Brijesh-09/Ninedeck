@@ -99,8 +99,8 @@ failing silently. The sections up to "Data" describe Windows; macOS has its own 
 - **Permission and rebuilds.** The build is ad-hoc signed, so every rebuild has a new signature.
   macOS can then keep showing NumDeck as allowed while ignoring the grant. Remove it from the
   Accessibility list and add it again after updating.
-- **Gatekeeper.** The app isn't notarized. A downloaded copy is blocked until you right-click ›
-  Open; distributing it needs a Developer ID certificate and notarization.
+- **Gatekeeper.** The app isn't notarized. A downloaded copy is blocked until you choose Open
+  Anyway in System Settings › Privacy & Security; avoiding that needs a Developer ID certificate and notarization.
 - **No Num Lock.** Macs have no Num Lock state, so NumDeck keeps its own "on/paused" state:
   - The keypad's Clear key (labelled Num Lock on PC keypads) toggles it.
   - The state resets to on when NumDeck starts.

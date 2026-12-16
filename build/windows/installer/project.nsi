@@ -87,6 +87,12 @@ OutFile "..\..\bin\${INFO_PROJECTNAME}-${ARCH}-installer.exe" # Name of the inst
 !endif # Default installing folder ($PROGRAMFILES is Program Files folder).
 ShowInstDetails show # This will always show the installation details.
 
+!macro stopNumDeck
+    nsExec::Exec 'taskkill /F /IM "${PRODUCT_EXECUTABLE}"'
+    Pop $0 # non-zero just means it wasn't running
+    Sleep 500
+!macroend
+
 Function .onInit
    !insertmacro wails.checkArchitecture
 FunctionEnd
@@ -95,6 +101,10 @@ Section
     !insertmacro wails.setShellContext
 
     !insertmacro wails.webview2runtime
+
+    # NumDeck keeps running in the tray when its window is closed, and Windows
+    # can't replace a running .exe, so stop it before an upgrade.
+    !insertmacro stopNumDeck
 
     SetOutPath $INSTDIR
 
@@ -111,6 +121,8 @@ SectionEnd
 
 Section "uninstall"
     !insertmacro wails.setShellContext
+
+    !insertmacro stopNumDeck
 
     RMDir /r "$AppData\${PRODUCT_EXECUTABLE}" # Remove the WebView2 DataPath
 

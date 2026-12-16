@@ -84,7 +84,9 @@ needs the manual pass in [windows-testing-checklist.md](windows-testing-checklis
 | `GOOS=windows` build and vet | ✅ | Only the expected `unsafe.Pointer` vet notes |
 | Docs: README, architecture, actions, Windows and macOS checklists, limitations | ✅ | |
 | Windows executable cross-compiled | ✅ | `wails build -platform windows/amd64` |
-| NSIS installer | ⛔ | Needs `makensis` (not installed here) or a Windows build machine. Run `wails build -platform windows/amd64 -nsis` |
+| NSIS installer | ⏳ | Built, installed, upgraded and uninstalled on a Windows runner by `.github/workflows/release.yml`; see its latest run |
+| Homebrew cask | ✅ | Installed and uninstalled from a local tap on the development Mac |
+| Scoop and WinGet manifests | ⏳ | Pass the official schemas; not yet installed on Windows |
 | Manual Windows test pass | ⛔ | Needs Windows 10 and 11 machines |
 | Code signing | ⏳ | Needs a certificate |
 | End-to-end UI tests in WebView2 | ⏳ | Not set up; Vitest covers flows against mocked bindings |

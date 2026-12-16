@@ -1,0 +1,151 @@
+# Push a tag such as v1.0.0 to build, test and publish a release.
+# "Run workflow" does the same build and tests without publishing anything.
+name: Release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  WAILS: github.com/wailsapp/wails/v2/cmd/wails@v2.17.1
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: v
+        run: |
+          v=$(python3 -c 'import json; print(json.load(open("wails.json"))["info"]["productVersion"])')
+          if [ "$GITHUB_REF_TYPE" = tag ]; then v="${GITHUB_REF_NAME#v}"; fi
+          python3 packaging/manifests.py check "$v"
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+
+  windows:
+    needs: version
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version-file: go.mod }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Install Wails and NSIS
+        shell: pwsh
+        run: |
+          go install $env:WAILS
+          choco install nsis -y --no-progress
+          "C:\Program Files (x86)\NSIS" | Out-File $env:GITHUB_PATH -Append -Encoding utf8
+      - name: Build
+        run: wails build -clean -platform windows/amd64 -nsis
+      - name: Test
+        run: go test ./...
+      - name: Collect
+        shell: pwsh
+        run: |
+          New-Item dist -ItemType Directory | Out-Null
+          Copy-Item build/bin/NumDeck.exe dist/NumDeck.exe
+          Copy-Item build/bin/NumDeck-amd64-installer.exe dist/NumDeck-Setup.exe
+      - name: Install, start, upgrade and uninstall silently
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $dir = "$env:LOCALAPPDATA\Programs\NumDeck"
+          $key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\NumDeckNumDeck'
+          function Setup {
+            $p = Start-Process dist/NumDeck-Setup.exe /S -Wait -PassThru
+            if ($p.ExitCode -ne 0) { throw "installer exited with $($p.ExitCode)" }
+          }
+          Setup
+          if (-not (Test-Path "$dir\NumDeck.exe")) { throw 'NumDeck.exe was not installed' }
+          $v = (Get-ItemProperty $key).DisplayVersion
+          if ($v -ne '${{ needs.version.outputs.version }}') { throw "registered version is $v" }
+
+          Start-Process "$dir\NumDeck.exe"
+          Start-Sleep 10
+          if (-not (Get-Process NumDeck -ErrorAction SilentlyContinue)) { throw 'NumDeck did not stay running' }
+
+          Setup   # over the running copy, like an upgrade
+          if (Get-Process NumDeck -ErrorAction SilentlyContinue) { throw 'the old copy is still running' }
+
+          Start-Process "$dir\uninstall.exe" /S -Wait
+          for ($i = 0; $i -lt 20 -and (Test-Path "$dir\NumDeck.exe"); $i++) { Start-Sleep 1 }
+          if (Test-Path "$dir\NumDeck.exe") { throw 'uninstall left NumDeck.exe behind' }
+          if (Test-Path $key) { throw 'uninstall left its registry entry behind' }
+      - uses: actions/upload-artifact@v4
+        with: { name: windows, path: dist/, if-no-files-found: error }
+
+  macos:
+    needs: version
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version-file: go.mod }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: go install "$WAILS"
+      - name: Build
+        run: wails build -clean -platform darwin/universal
+      - name: Test
+        run: |
+          go test ./...
+          npm test --prefix frontend
+      - name: Check and zip
+        run: |
+          app=build/bin/NumDeck.app
+          codesign --verify --deep --strict "$app"
+          test "$(lipo -archs "$app/Contents/MacOS/NumDeck" | wc -w | tr -d ' ')" = 2
+          mkdir dist
+          ditto -c -k --keepParent "$app" dist/NumDeck-macOS.zip
+      - uses: actions/upload-artifact@v4
+        with: { name: macos, path: dist/, if-no-files-found: error }
+
+  manifests:
+    needs: [version, windows, macos]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: dist, merge-multiple: true }
+      - run: python3 packaging/manifests.py render "${{ needs.version.outputs.version }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release
+          path: |
+            dist/
+            Casks/
+            bucket/
+            packaging/winget/
+
+  publish:
+    if: github.ref_type == 'tag'
+    needs: [version, manifests]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/download-artifact@v4
+        with: { name: release, path: . }
+      - name: Publish the GitHub release
+        run: |
+          gh release create "v$VERSION" --verify-tag --title "NumDeck $VERSION" --generate-notes \
+            dist/NumDeck-Setup.exe dist/NumDeck.exe dist/NumDeck-macOS.zip dist/SHA256SUMS.txt
+      - name: Update the Homebrew and Scoop manifests
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Casks bucket packaging/winget
+          git diff --cached --quiet || git commit -m "Update package manifests for $VERSION"
+          git push origin main

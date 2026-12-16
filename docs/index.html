@@ -135,7 +135,7 @@
 
   /* ── Sections ────────────────────────── */
   section { border-top: 1px solid var(--line); }
-  .sec { padding: clamp(64px, 9vw, 120px) 0; }
+  .sec { padding-block: clamp(64px, 9vw, 120px); }
   .sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: end; margin-bottom: clamp(36px, 5vw, 64px); }
   .sec-head .label { grid-column: 1 / -1; margin-bottom: -18px; }
   .sec-head p { color: var(--ink-2); max-width: 30em; }
@@ -316,6 +316,11 @@
   .row.mine h3::after { content: "your system"; margin-left: 10px; font-family: var(--mono); font-size: 11px; font-weight: 400; color: var(--accent); letter-spacing: .04em; vertical-align: middle; }
   .row .btn { padding: 13px 18px 13px 20px; font-size: 15px; }
   @media (max-width: 860px) { .row { grid-template-columns: minmax(0, 1fr); gap: 14px; } .row .btn { justify-self: start; } }
+  .cmd { grid-column: 2 / -1; display: flex; align-items: stretch; border: 1px solid var(--line); border-radius: 5px; background: var(--paper-2); min-width: 0; }
+  .cmd code { flex: 1; min-width: 0; padding: 10px 14px; background: none; font-size: 12.5px; line-height: 1.6; color: var(--ink-2); overflow-wrap: anywhere; }
+  .cmd button { border: 0; border-left: 1px solid var(--line); background: none; padding: 0 14px; cursor: pointer; font-family: var(--mono); font-size: 12px; color: var(--ink); min-width: 74px; }
+  .cmd button:hover { background: var(--line); }
+  @media (max-width: 860px) { .cmd { grid-column: 1; } }
   .src { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: baseline; color: var(--mute); }
   .src pre { margin: 0; font-family: var(--mono); font-size: 13px; color: var(--ink-2); background: var(--paper-2); padding: 10px 14px; border-radius: 5px; overflow-x: auto; max-width: 100%; }
 
@@ -556,20 +561,23 @@
       <div class="row" id="row-win">
         <div><h3>Windows</h3><p class="req mono">10 (1809+) or 11, 64-bit</p></div>
         <ol>
-          <li>Download and run <b>NumDeck.exe</b>. No installer.</li>
+          <li>Run <b>NumDeck-Setup.exe</b>. It doesn't need admin rights.</li>
           <li>If SmartScreen appears: More info → Run anyway.</li>
-          <li>Needs WebView2, which Windows 11 and most Windows 10 PCs already have.</li>
+          <li>Or install it from a terminal with <a href="https://scoop.sh">Scoop</a>:</li>
         </ol>
-        <a class="btn" href="https://github.com/Brijesh-09/Numdeck/releases/latest/download/NumDeck.exe">NumDeck.exe <span class="k">↓</span></a>
+        <a class="btn" href="https://github.com/Brijesh-09/Numdeck/releases/latest/download/NumDeck-Setup.exe">NumDeck-Setup.exe <span class="k">↓</span></a>
+        <div class="cmd"><code>scoop bucket add numdeck https://github.com/Brijesh-09/Numdeck; scoop install numdeck/numdeck</code><button type="button" data-copy aria-label="Copy the command">Copy</button></div>
       </div>
       <div class="row" id="row-mac">
         <div><h3>macOS</h3><p class="req mono">11 Big Sur or later · Apple silicon and Intel</p></div>
         <ol>
           <li>Unzip and move <b>NumDeck.app</b> to Applications.</li>
-          <li>First launch: right-click the app → Open.</li>
+          <li>Open it once. macOS blocks it, because it isn't notarized yet. Then choose <b>Open Anyway</b> in System Settings → Privacy &amp; Security.</li>
           <li>Allow it in Privacy &amp; Security → Accessibility.</li>
+          <li>Or use <a href="https://brew.sh">Homebrew</a> for the first step:</li>
         </ol>
         <a class="btn" href="https://github.com/Brijesh-09/Numdeck/releases/latest/download/NumDeck-macOS.zip">NumDeck-macOS.zip <span class="k">↓</span></a>
+        <div class="cmd"><code>brew tap brijesh-09/numdeck https://github.com/Brijesh-09/Numdeck &amp;&amp; brew install --cask brijesh-09/numdeck/numdeck</code><button type="button" data-copy aria-label="Copy the command">Copy</button></div>
       </div>
     </div>
     <div class="src mono">
@@ -858,6 +866,14 @@
     if (visible.has('profiles')) { const k = legend.querySelector(`[data-k="${n}"]`); tap(k); if (armed !== null) { assign(n, armed); unarm(); } return; }
     if (visible.has('overlay')) return deckFlash(n);
   });
+
+  /* Copy buttons */
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+    const code = b.previousElementSibling;
+    try { await navigator.clipboard.writeText(code.textContent); b.textContent = 'Copied'; }
+    catch { getSelection().selectAllChildren(code); b.textContent = 'Selected'; }
+    setTimeout(() => b.textContent = 'Copy', 1600);
+  }));
 
   /* Point the main button at this visitor's download */
   const ua = navigator.userAgent;

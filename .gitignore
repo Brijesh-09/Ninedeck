@@ -25,3 +25,6 @@ config.corrupt-*.json
 .idea/
 .vscode/
 frontend/tsconfig.tsbuildinfo
+
+# Release files assembled by the release workflow
+/dist/
