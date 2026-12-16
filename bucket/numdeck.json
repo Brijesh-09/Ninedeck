@@ -1,0 +1,42 @@
+{
+    "version": "1.0.0",
+    "description": "Turn the numeric keypad into a shortcut deck.",
+    "homepage": "https://brijesh-09.github.io/Numdeck/",
+    "license": "MIT",
+    "notes": [
+        "NumDeck needs the Microsoft Edge WebView2 runtime (included with Windows 11).",
+        "Profiles are stored in %LOCALAPPDATA%\\NumDeck and are kept when you uninstall."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Brijesh-09/Numdeck/releases/download/v1.0.0/NumDeck.exe",
+            "hash": "d3a79a7370b990e810ea718f00328d1671a840f89ea2adfd2821428752e06415"
+        }
+    },
+    "pre_install": "Stop-Process -Name NumDeck -Force -ErrorAction SilentlyContinue",
+    "shortcuts": [
+        [
+            "NumDeck.exe",
+            "NumDeck"
+        ]
+    ],
+    "uninstaller": {
+        "script": [
+            "Stop-Process -Name NumDeck -Force -ErrorAction SilentlyContinue",
+            "if ($cmd -eq 'uninstall') { Remove-ItemProperty -Path 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run' -Name NumDeck -ErrorAction SilentlyContinue }"
+        ]
+    },
+    "checkver": {
+        "github": "https://github.com/Brijesh-09/Numdeck"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Brijesh-09/Numdeck/releases/download/v$version/NumDeck.exe"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS.txt"
+        }
+    }
+}
