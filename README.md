@@ -8,9 +8,9 @@ workflow. It needs no extra hardware and no account, and everything stays on the
 **Website:** [numdeck-tau.vercel.app](https://numdeck-tau.vercel.app/) · [Install guide](https://numdeck-tau.vercel.app/guide)
 
 > **Status:**
-> - **Windows:** the Windows-specific parts (keyboard hook, tray, overlay, `SendInput`,
->   registry, installer) cross-compile for `windows/amd64` but **have not yet been run on a real
->   Windows machine**. Work through [docs/windows-testing-checklist.md](docs/windows-testing-checklist.md).
+> - **Windows:** tested by the maintainer on a Windows PC. Each release is also installed, started,
+>   upgraded and uninstalled automatically on a Windows machine. The detailed
+>   [checklist](docs/windows-testing-checklist.md) across Windows versions hasn't been filled in.
 > - **macOS:** the app was built and launched on a Mac (Apple silicon). Onboarding, settings, the
 >   permission flow, global hotkey registration, the overlay and opening apps were checked there.
 >   **Keypad interception has not been tested yet**: it needs the Accessibility permission and a

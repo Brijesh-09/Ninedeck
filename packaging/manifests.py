@@ -27,7 +27,7 @@ SITE = "https://numdeck-tau.vercel.app/"
 DESC = "Turn the numeric keypad into a shortcut deck"
 EXE, SETUP, MAC = "NumDeck.exe", "NumDeck-Setup.exe", "NumDeck-macOS.zip"
 WINGET_ID = "Brijesh-09.NumDeck"
-WINGET_SCHEMA = "1.6.0"
+WINGET_SCHEMA = "1.28.0"
 
 
 def check(version):

@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.28.0.schema.json
 
 PackageIdentifier: Brijesh-09.NumDeck
 PackageVersion: 1.0.0
@@ -18,4 +18,4 @@ Installers:
   InstallerUrl: https://github.com/Brijesh-09/Numdeck/releases/download/v1.0.0/NumDeck-Setup.exe
   InstallerSha256: 112A93E782A75600665388EE64DF526432CB57921C0B0FE2F5644029971304DE
 ManifestType: installer
-ManifestVersion: 1.6.0
+ManifestVersion: 1.28.0

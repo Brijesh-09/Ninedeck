@@ -1,7 +1,7 @@
 # Manual Windows test checklist
 
-None of the items below has been run yet. NumDeck was built and unit-tested on macOS; the
-Windows code cross-compiles but has not run on Windows. Record each result as **pass**, **fail**
+The maintainer has tested NumDeck on a Windows PC, but results for the individual items below
+haven't been recorded yet. Record each result as **pass**, **fail**
 (with notes and `logs\numdeck.log`), or **n/a**, along with:
 
 - the Windows version and build

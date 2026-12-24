@@ -6,9 +6,8 @@ failing silently. The sections up to "Data" describe Windows; macOS has its own 
 
 ## Platform and testing
 
-- **Not yet tested on Windows.** NumDeck was developed on macOS. The Windows code cross-compiles,
-  and the platform-independent logic is unit-tested, but the hook, tray, overlay, `SendInput`,
-  registry and installer still need the manual pass in
+- **Windows testing is limited so far.** NumDeck was developed on macOS. The maintainer has tested it
+  on a Windows PC, but not on every Windows version, keyboard and display setup in
   [windows-testing-checklist.md](windows-testing-checklist.md).
 - **Keypad interception not yet tested on macOS.** The Mac build was launched and partly checked
   on the development Mac, but the event tap needs the Accessibility permission and a keypad. See

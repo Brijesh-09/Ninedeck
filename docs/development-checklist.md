@@ -3,7 +3,7 @@
 | Status | Meaning |
 | --- | --- |
 | ✅ **done** | Implemented, and covered by automated tests or checked in the macOS dev preview |
-| 🟡 **built, untested on Windows** | Implemented and cross-compiled for `windows/amd64`, but never run on Windows |
+| 🟡 **built, untested on Windows** | Implemented for Windows; no item-by-item Windows result recorded yet |
 | 🔵 **built, partly checked on macOS** | Built and launched on the dev Mac; the parts that need Accessibility or a keypad are not tested yet |
 | ⏳ **pending** | Not done yet |
 | ⛔ **blocked** | Needs something the development machine doesn't have |
@@ -87,7 +87,7 @@ needs the manual pass in [windows-testing-checklist.md](windows-testing-checklis
 | NSIS installer | ⏳ | Built, installed, upgraded and uninstalled on a Windows runner by `.github/workflows/release.yml`; see its latest run |
 | Homebrew cask | ✅ | Installed and uninstalled from a local tap on the development Mac |
 | Scoop and WinGet manifests | ⏳ | Pass the official schemas; not yet installed on Windows |
-| Manual Windows test pass | ⛔ | Needs Windows 10 and 11 machines |
+| Manual Windows test pass | ⏳ | Tested by the maintainer on a Windows PC (December 2026); the item-by-item checklist on Windows 10 and 11 is not filled in |
 | Code signing | ⏳ | Needs a certificate |
 | End-to-end UI tests in WebView2 | ⏳ | Not set up; Vitest covers flows against mocked bindings |
 

@@ -25,17 +25,29 @@ both the Homebrew tap and the Scoop bucket. If a build or test fails, nothing is
 ## WinGet
 
 WinGet packages live in [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs), and
-each version is a pull request that Microsoft reviews. After the release, on Windows:
+each version is a pull request that Microsoft reviews.
 
-```powershell
-winget validate packaging\winget
-winget settings --enable LocalManifestFiles   # needs an admin terminal
-winget install --manifest packaging\winget
-```
+1. On Windows, allow local manifests once, in an administrator terminal:
 
-Then copy the three files to `manifests/b/Brijesh-09/NumDeck/<version>/` in a fork and open the
-pull request. Once it is merged, `winget install Brijesh-09.NumDeck` works; add it to the
-README and website then, not before.
+   ```powershell
+   winget settings --enable LocalManifestFiles
+   ```
+
+2. In a normal PowerShell window, uninstall NumDeck if it's there, then test the published files:
+
+   ```powershell
+   $d = "$env:TEMP\numdeck-winget"; New-Item -ItemType Directory -Force $d | Out-Null
+   "", ".installer", ".locale.en-US" | ForEach-Object { Invoke-WebRequest "https://raw.githubusercontent.com/Brijesh-09/Numdeck/main/packaging/winget/Brijesh-09.NumDeck$_.yaml" -OutFile "$d\Brijesh-09.NumDeck$_.yaml" -UseBasicParsing }
+   winget validate --manifest $d
+   winget install --manifest $d
+   ```
+
+3. Put the three files in `manifests/b/Brijesh-09/NumDeck/<version>/` in a fork, with nothing else,
+   and open a pull request titled `New package: Brijesh-09.NumDeck version <version>` (later:
+   `Update: Brijesh-09.NumDeck to <version>`). Sign Microsoft's contributor agreement if its bot asks.
+
+Once it is merged, `winget install Brijesh-09.NumDeck` works. Add it to the README and website
+then, not before.
 
 ## Signing
 
