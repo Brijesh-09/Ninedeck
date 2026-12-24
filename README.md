@@ -5,6 +5,8 @@ macOS. Each key can open an app or website, control the system or media playback
 shortcut, type text, run a command or script, start an AI voice workflow, or run a multi-step
 workflow. It needs no extra hardware and no account, and everything stays on the computer.
 
+**Website:** [numdeck-tau.vercel.app](https://numdeck-tau.vercel.app/) · [Install guide](https://numdeck-tau.vercel.app/guide)
+
 > **Status:**
 > - **Windows:** the Windows-specific parts (keyboard hook, tray, overlay, `SendInput`,
 >   registry, installer) cross-compile for `windows/amd64` but **have not yet been run on a real

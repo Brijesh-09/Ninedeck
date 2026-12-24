@@ -23,7 +23,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 REPO = "https://github.com/Brijesh-09/Numdeck"
-SITE = "https://brijesh-09.github.io/Numdeck/"
+SITE = "https://numdeck-tau.vercel.app/"
 DESC = "Turn the numeric keypad into a shortcut deck"
 EXE, SETUP, MAC = "NumDeck.exe", "NumDeck-Setup.exe", "NumDeck-macOS.zip"
 WINGET_ID = "Brijesh-09.NumDeck"

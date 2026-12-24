@@ -1,7 +1,7 @@
 {
     "version": "1.0.0",
     "description": "Turn the numeric keypad into a shortcut deck.",
-    "homepage": "https://brijesh-09.github.io/Numdeck/",
+    "homepage": "https://numdeck-tau.vercel.app/",
     "license": "MIT",
     "notes": [
         "NumDeck needs the Microsoft Edge WebView2 runtime (included with Windows 11).",

@@ -5,7 +5,7 @@ cask "numdeck" do
   url "https://github.com/Brijesh-09/Numdeck/releases/download/v#{version}/NumDeck-macOS.zip"
   name "NumDeck"
   desc "Turn the numeric keypad into a shortcut deck"
-  homepage "https://brijesh-09.github.io/Numdeck/"
+  homepage "https://numdeck-tau.vercel.app/"
 
   depends_on :macos
 

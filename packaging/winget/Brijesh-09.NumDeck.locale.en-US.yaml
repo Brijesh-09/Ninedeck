@@ -4,10 +4,10 @@ PackageIdentifier: Brijesh-09.NumDeck
 PackageVersion: 1.0.0
 PackageLocale: en-US
 Publisher: NumDeck
-PublisherUrl: https://brijesh-09.github.io/Numdeck/
+PublisherUrl: https://numdeck-tau.vercel.app/
 PublisherSupportUrl: https://github.com/Brijesh-09/Numdeck/issues
 PackageName: NumDeck
-PackageUrl: https://brijesh-09.github.io/Numdeck/
+PackageUrl: https://numdeck-tau.vercel.app/
 License: MIT
 LicenseUrl: https://github.com/Brijesh-09/Numdeck/blob/main/LICENSE
 ShortDescription: Turn the numeric keypad into a shortcut deck.
