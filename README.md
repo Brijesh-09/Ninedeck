@@ -1,11 +1,11 @@
-# NumDeck
+# NineDeck
 
-NumDeck turns keypad keys 1–9 of a standard keyboard into a 3×3 command deck for Windows and
+NineDeck turns keypad keys 1–9 of a standard keyboard into a 3×3 command deck for Windows and
 macOS. Each key can open an app or website, control the system or media playback, send a
 shortcut, type text, run a command or script, start an AI voice workflow, or run a multi-step
 workflow. It needs no extra hardware and no account, and everything stays on the computer.
 
-**Website:** [numdeck-tau.vercel.app](https://numdeck-tau.vercel.app/) · [Install guide](https://numdeck-tau.vercel.app/guide)
+**Website:** [ninedeck.vercel.app](https://ninedeck.vercel.app/) · [Install guide](https://ninedeck.vercel.app/guide)
 
 > **Status:**
 > - **Windows:** tested by the maintainer on a Windows PC. Each release is also installed, started,
@@ -22,10 +22,10 @@ workflow. It needs no extra hardware and no account, and everything stays on the
 
 - **Global numpad interception.** On Windows a low-level keyboard hook (`WH_KEYBOARD_LL`), on
   macOS a Quartz event tap, takes over keypad 1–9 only. The number row, Num Lock off, modifier chords, unassigned keys and
-  NumDeck's own injected input all keep their normal behaviour.
+  NineDeck's own injected input all keep their normal behaviour.
 - **Activation modes.**
   - Num Lock mode (default): shortcuts are active while Num Lock is on. Macs have no Num Lock,
-    so there the keypad's Clear key (Num Lock on PC keypads) pauses and resumes NumDeck.
+    so there the keypad's Clear key (Num Lock on PC keypads) pauses and resumes NineDeck.
   - Toggle mode: a global hotkey switches shortcuts on and off.
   - Both modes add a temporary bypass ("type numbers for 30 s") and an emergency off hotkey.
 - **3×3 dashboard** in the physical keypad layout:
@@ -39,8 +39,8 @@ workflow. It needs no extra hardware and no account, and everything stays on the
 - **Workflows.** A key can run several steps in order, with per-step test, reorder,
   continue-on-error, a total timeout and cancellation. The same key can't start the same
   workflow twice at once.
-- **Docked overlay.** The NumDeck icon floats on the edge of the screen (no border or background)
-  while the NumDeck window is closed. Click it to open the deck against that edge; the icon moves
+- **Docked overlay.** The NineDeck icon floats on the edge of the screen (no border or background)
+  while the NineDeck window is closed. Click it to open the deck against that edge; the icon moves
   into the deck's header, where clicking it again minimises the deck back to the edge. By default the deck is
   a 50 %-opacity, click-through display: it pops up briefly when you press a keypad key, and the
   mouse passes through it. Turn off "Click through the deck" to click its keys, close it with ×
@@ -55,32 +55,32 @@ workflow. It needs no extra hardware and no account, and everything stays on the
   - Five templates: Productivity, Developer, Personal, AI Tools, Content Creator.
   - Per-profile hotkeys.
   - Import and export as JSON. Imported command and script steps are blocked until you review them.
-- **System tray / menu bar**: switch profiles, toggle shortcuts, open settings, quit. NumDeck
+- **System tray / menu bar**: switch profiles, toggle shortcuts, open settings, quit. NineDeck
   can start at sign-in: a per-user `Run` entry on Windows, a LaunchAgent on macOS.
 - **Safe persistence**:
   - versioned JSON config with migrations
   - atomic writes and a backup
-  - a corrupt file is kept aside and NumDeck falls back to the backup instead of losing data
+  - a corrupt file is kept aside and NineDeck falls back to the backup instead of losing data
 
 ## Install
 
 | System | Download | From a terminal |
 | --- | --- | --- |
-| Windows | [NumDeck-Setup.exe](https://github.com/Brijesh-09/Numdeck/releases/latest/download/NumDeck-Setup.exe) (no admin rights), or the single-file [NumDeck.exe](https://github.com/Brijesh-09/Numdeck/releases/latest/download/NumDeck.exe) | Scoop, below |
-| macOS | [NumDeck-macOS.zip](https://github.com/Brijesh-09/Numdeck/releases/latest/download/NumDeck-macOS.zip) | Homebrew, below |
+| Windows | [NineDeck-Setup.exe](https://github.com/Brijesh-09/NineDeck/releases/latest/download/NineDeck-Setup.exe) (no admin rights), or the single-file [NineDeck.exe](https://github.com/Brijesh-09/NineDeck/releases/latest/download/NineDeck.exe) | Scoop, below |
+| macOS | [NineDeck-macOS.zip](https://github.com/Brijesh-09/NineDeck/releases/latest/download/NineDeck-macOS.zip) | Homebrew, below |
 
 ```powershell
-scoop bucket add numdeck https://github.com/Brijesh-09/Numdeck
-scoop install numdeck/numdeck
+scoop bucket add ninedeck https://github.com/Brijesh-09/NineDeck
+scoop install ninedeck/ninedeck
 ```
 
 ```bash
-brew tap brijesh-09/numdeck https://github.com/Brijesh-09/Numdeck
-brew install --cask brijesh-09/numdeck/numdeck
+brew tap brijesh-09/ninedeck https://github.com/Brijesh-09/NineDeck
+brew install --cask brijesh-09/ninedeck/ninedeck
 ```
 
 The builds aren't signed by a known publisher yet. On Windows, SmartScreen may ask you to choose
-More info › Run anyway. On macOS, open NumDeck once, then choose Open Anyway in System Settings ›
+More info › Run anyway. On macOS, open NineDeck once, then choose Open Anyway in System Settings ›
 Privacy & Security. Each release lists its checksums in `SHA256SUMS.txt`.
 
 Publishing a release is described in [docs/releasing.md](docs/releasing.md).
@@ -98,29 +98,29 @@ Publishing a release is described in [docs/releasing.md](docs/releasing.md).
 ## Development
 
 ```bash
-cd numdeck
+cd NineDeck
 cd frontend && npm install && cd ..
 wails dev
 ```
 
 On macOS or Linux, `wails dev` runs the full UI against the real Go backend: config,
 profiles, validation, workflows. Windows-only features report "native integration
-unavailable", and a banner says so. Set `NUMDECK_DATA_DIR` to keep development data out of
+unavailable", and a banner says so. Set `NINEDECK_DATA_DIR` to keep development data out of
 your real profile:
 
 ```bash
-NUMDECK_DATA_DIR=/tmp/numdeck-dev wails dev
+NINEDECK_DATA_DIR=/tmp/ninedeck-dev wails dev
 ```
 
-Command-line flags: `--minimized` starts NumDeck in the tray or menu bar; `--debug` turns on
+Command-line flags: `--minimized` starts NineDeck in the tray or menu bar; `--debug` turns on
 verbose logging.
 
-Data lives in `%LOCALAPPDATA%\NumDeck\` on Windows and `~/Library/Application Support/NumDeck/`
+Data lives in `%LOCALAPPDATA%\NineDeck\` on Windows and `~/Library/Application Support/NineDeck/`
 on macOS:
 
 - `config.json`
 - `config.backup.json`
-- `logs/numdeck.log` (rotates at 1 MB)
+- `logs/ninedeck.log` (rotates at 1 MB)
 - `WebView2\` (Windows only)
 
 ## Tests
@@ -160,7 +160,7 @@ On Windows:
 wails build -clean -platform windows/amd64 -nsis
 ```
 
-This produces `build/bin/NumDeck.exe` and `build/bin/NumDeck-amd64-installer.exe`.
+This produces `build/bin/NineDeck.exe` and `build/bin/NineDeck-amd64-installer.exe`.
 
 The installer:
 
@@ -187,24 +187,24 @@ wails build -clean -platform darwin/arm64      # Apple silicon
 wails build -clean -platform darwin/universal  # Apple silicon and Intel
 ```
 
-This produces `build/bin/NumDeck.app` (bundle id `app.numdeck`). Copy it to `/Applications`,
-open it, and allow it under System Settings › Privacy & Security › Accessibility (named "Device Control and Data Access" on newer macOS). NumDeck
+This produces `build/bin/NineDeck.app` (bundle id `app.ninedeck`). Copy it to `/Applications`,
+open it, and allow it under System Settings › Privacy & Security › Accessibility (named "Device Control and Data Access" on newer macOS). NineDeck
 notices the permission within a couple of seconds, so it needs no restart.
 
 - The build is only ad-hoc signed. Downloaded copies are blocked by Gatekeeper until you
   choose Open Anyway in System Settings › Privacy & Security, or sign and notarize them with a
   Developer ID.
 - Every rebuild changes the signature, so macOS may ask for Accessibility again. If the keypad
-  stops working after a rebuild, remove NumDeck from the Accessibility list and add it again.
+  stops working after a rebuild, remove NineDeck from the Accessibility list and add it again.
 - `wails dev` works for UI work, but notifications need the `.app` bundle.
 
 ### Hook probe (Phase 1 check)
 
-`cmd/numdeck-probe` is a console program that runs only the keyboard engine. Run it on Windows
+`cmd/ninedeck-probe` is a console program that runs only the keyboard engine. Run it on Windows
 before testing the full app:
 
 ```bash
-GOOS=windows GOARCH=amd64 go build -o numdeck-probe.exe ./cmd/numdeck-probe
+GOOS=windows GOARCH=amd64 go build -o ninedeck-probe.exe ./cmd/ninedeck-probe
 ```
 
 ## Documentation

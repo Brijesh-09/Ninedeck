@@ -2,7 +2,7 @@
 //
 // Settings come from config.json. Two can also be set as environment variables
 // in Vercel (Project › Settings › Environment Variables), which win:
-//   SITE_URL              https://numdeck.app
+//   SITE_URL              https://ninedeck.app
 //   BUY_ME_A_COFFEE_URL   https://buymeacoffee.com/<name>
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
@@ -45,7 +45,7 @@ const vars = {
   site, coffee: esc(coffee), repo: cfg.repo, version: cfg.version, year: cfg.releaseDate.slice(0, 4),
   releaseDate: cfg.releaseDate,
   releaseDay: new Date(cfg.releaseDate + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }),
-  dlWin: `${latest}/NumDeck-Setup.exe`, dlWinPortable: `${latest}/NumDeck.exe`, dlMac: `${latest}/NumDeck-macOS.zip`, dlSums: `${latest}/SHA256SUMS.txt`,
+  dlWin: `${latest}/NineDeck-Setup.exe`, dlWinPortable: `${latest}/NineDeck.exe`, dlMac: `${latest}/NineDeck-macOS.zip`, dlSums: `${latest}/SHA256SUMS.txt`,
 };
 function fill(text, extra, file) {
   return text

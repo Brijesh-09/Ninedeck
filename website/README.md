@@ -1,4 +1,4 @@
-# NumDeck website
+# NineDeck website
 
 A static site with no dependencies. `build.mjs` turns `src/` into `dist/`.
 
@@ -9,7 +9,7 @@ npm run check     # build and check links, anchors and pages (add: node check.mj
 
 ## Deploy to Vercel
 
-1. In Vercel, choose **Add New › Project** and import `Brijesh-09/Numdeck`.
+1. In Vercel, choose **Add New › Project** and import `Brijesh-09/NineDeck`.
 2. Set **Root Directory** to `website`. Leave everything else as it is: `vercel.json` has the settings.
 3. Deploy. Later pushes to `main` update the site.
 
@@ -46,5 +46,5 @@ latest files and the repository. Download counts are on each GitHub release.
 
 ## The video
 
-`src/assets/numdeck-demo.mp4` shows the real app interface with the default profiles. It was recorded
+`src/assets/ninedeck-demo.mp4` shows the real app interface with the default profiles. It was recorded
 with a build whose permission check, keyboard hook and "open app or link" calls were switched off.

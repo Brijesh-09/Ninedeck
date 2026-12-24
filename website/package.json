@@ -1,5 +1,5 @@
 {
-  "name": "numdeck-website",
+  "name": "ninedeck-website",
   "private": true,
   "type": "module",
   "engines": { "node": ">=20" },

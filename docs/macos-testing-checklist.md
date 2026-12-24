@@ -11,17 +11,17 @@ else still needs a person at a keyboard.
 
 ```bash
 wails build -platform darwin/arm64      # or darwin/amd64, or darwin/universal
-open build/bin/NumDeck.app
+open build/bin/NineDeck.app
 ```
 
 To test with a throwaway config:
 
 ```bash
-open -n --env NUMDECK_DATA_DIR=/tmp/numdeck-test build/bin/NumDeck.app
+open -n --env NINEDECK_DATA_DIR=/tmp/ninedeck-test build/bin/NineDeck.app
 ```
 
 The build is ad-hoc signed. Each rebuild is a new code signature, so macOS may treat it as a
-new app. After rebuilding, remove NumDeck from System Settings › Privacy & Security ›
+new app. After rebuilding, remove NineDeck from System Settings › Privacy & Security ›
 Accessibility and add it again.
 
 ## Launch and permission
@@ -29,18 +29,18 @@ Accessibility and add it again.
 - [x] App starts and shows onboarding with Mac wording (Clear key, menu bar, "Open at login"). **✓ dev Mac**
 - [x] Without Accessibility, a banner says what is needed. The sidebar shows "Needs Accessibility permission" with a grey status dot. **✓ dev Mac**
 - [ ] "Open System Settings" shows the macOS prompt and opens Privacy & Security › Accessibility.
-- [ ] After NumDeck is switched on there, the banner disappears within about 2 s, with no restart, and the keypad starts working.
-- [ ] Removing the permission while NumDeck runs: the keypad stops being intercepted and typing still works.
+- [ ] After NineDeck is switched on there, the banner disappears within about 2 s, with no restart, and the keypad starts working.
+- [ ] Removing the permission while NineDeck runs: the keypad stops being intercepted and typing still works.
 
 ## Keypad interception (needs Accessibility)
 
-- [ ] With NumDeck on, keypad 1–9 run their actions and the focused app does not receive the digit.
+- [ ] With NineDeck on, keypad 1–9 run their actions and the focused app does not receive the digit.
 - [ ] Number-row 1–9 still type digits.
 - [ ] Keypad 0, `.`, `+`, `-`, `*`, `/`, `=` and Enter type normally.
 - [ ] ⌃, ⌥, ⇧ or ⌘ plus a keypad key passes through.
 - [ ] Unassigned keys type their digit.
-- [ ] **Clear** pauses NumDeck: the sidebar shows "Paused: press Clear to resume" and the keypad types digits. Pressing Clear again resumes.
-- [ ] Clear itself does not reach the focused app while it toggles NumDeck.
+- [ ] **Clear** pauses NineDeck: the sidebar shows "Paused: press Clear to resume" and the keypad types digits. Pressing Clear again resumes.
+- [ ] Clear itself does not reach the focused app while it toggles NineDeck.
 - [ ] Holding a key with "Prevent repeats" on runs the action once.
 - [ ] Toggle mode: ⌃⌥⌘K switches shortcut mode; Clear no longer matters.
 - [ ] Bypass (⌃⌥⌘B) lets the keypad type for the set number of seconds.
@@ -58,20 +58,20 @@ Accessibility and add it again.
 
 ## Menu bar
 
-- [ ] The grid icon appears in the menu bar and is filled while NumDeck is active.
+- [ ] The grid icon appears in the menu bar and is filled while NineDeck is active.
 - [ ] The menu lists Open, shortcut toggle, overlay, Settings, the profiles (active one checked) and Quit, and each item works.
-- [ ] Closing the window hides it; NumDeck keeps running in the menu bar. Open brings the window back to the front.
+- [ ] Closing the window hides it; NineDeck keeps running in the menu bar. Open brings the window back to the front.
 
 ## Overlay
 
-- [x] The NumDeck tab sits on the right edge; clicking it opens the deck beside it (228×212 at 100 %). **✓ dev Mac**
+- [x] The NineDeck tab sits on the right edge; clicking it opens the deck beside it (228×212 at 100 %). **✓ dev Mac**
 - [x] Clicking key 7 on the deck ran Calculator. **✓ dev Mac**
 - [x] Dragging the tab to the left edge snapped it there; edge, offset and display were saved. **✓ dev Mac**
 - [x] Dragging the corner grip resized the deck (138 %, saved); × closed it. **✓ dev Mac**
 - [x] Settings › Overlay › Edge = Bottom moved the tab above the Dock; the deck opened above it. **✓ dev Mac**
 - [ ] It never takes focus (typing in another app continues after clicking a deck key).
 - [ ] Defaults (new or v3 config): opacity 50 %, the deck is click-through, the icon shows only
-      while the NumDeck window is closed (red button, ⌘H or minimised) and hides when it reopens.
+      while the NineDeck window is closed (red button, ⌘H or minimised) and hides when it reopens.
 - [ ] With click-through on, pressing a keypad key pops the deck up briefly.
 - [x] Opening the deck moves the icon into its header (left of the profile name); clicking it
       there minimises the deck back to the edge icon. **✓ dev Mac**
@@ -99,8 +99,8 @@ Accessibility and add it again.
 
 ## Settings and data
 
-- [ ] "Open at login" creates `~/Library/LaunchAgents/app.numdeck.launcher.plist` and NumDeck starts at the next login. Switching it off removes the file.
-- [ ] "Open at login" is refused with a clear message when NumDeck runs from a temporary or `go run` folder.
+- [ ] "Open at login" creates `~/Library/LaunchAgents/app.ninedeck.launcher.plist` and NineDeck starts at the next login. Switching it off removes the file.
+- [ ] "Open at login" is refused with a clear message when NineDeck runs from a temporary or `go run` folder.
 - [x] Configuration folder and diagnostics show macOS values (event tap, WKWebView). **✓ dev Mac**
 - [ ] Export, import and reset work as on Windows.
 - [ ] Notifications appear (only in the `.app` bundle, not with `wails dev`).

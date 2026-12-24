@@ -1,8 +1,8 @@
 # Manual Windows test checklist
 
-The maintainer has tested NumDeck on a Windows PC, but results for the individual items below
+The maintainer has tested NineDeck on a Windows PC, but results for the individual items below
 haven't been recorded yet. Record each result as **pass**, **fail**
-(with notes and `logs\numdeck.log`), or **n/a**, along with:
+(with notes and `logs\ninedeck.log`), or **n/a**, along with:
 
 - the Windows version and build
 - whether the keyboard has a keypad
@@ -13,7 +13,7 @@ monitors at different scaling.
 
 ## 0. Hook probe (do this first)
 
-1. Build the probe: `GOOS=windows GOARCH=amd64 go build -o numdeck-probe.exe ./cmd/numdeck-probe`. Run it from a console.
+1. Build the probe: `GOOS=windows GOARCH=amd64 go build -o ninedeck-probe.exe ./cmd/ninedeck-probe`. Run it from a console.
 2. Num Lock **on**:
    - [ ] Keypad 1–9 are swallowed in Notepad and logged.
    - [ ] Keypad 1 opens example.com.
@@ -31,9 +31,9 @@ monitors at different scaling.
 
 ## 1. Install and first run
 
-- [ ] The NSIS installer runs without admin rights and installs per-user to `%LOCALAPPDATA%\Programs\NumDeck`. WebView2 is bootstrapped if it is missing.
+- [ ] The NSIS installer runs without admin rights and installs per-user to `%LOCALAPPDATA%\Programs\NineDeck`. WebView2 is bootstrapped if it is missing.
 - [ ] Start Menu and desktop shortcuts work.
-- [ ] Uninstall (Settings → Apps) removes the app and the startup entry, and keeps user data in `%LOCALAPPDATA%\NumDeck`.
+- [ ] Uninstall (Settings → Apps) removes the app and the startup entry, and keeps user data in `%LOCALAPPDATA%\NineDeck`.
 - [ ] First launch shows onboarding.
 - [ ] Onboarding's keypad test detects a keypad press in both Num Lock states.
 - [ ] Choosing a template creates the expected keys.
@@ -53,10 +53,10 @@ monitors at different scaling.
 - [ ] Bypass: Ctrl+Alt+F11 lets keypad keys type numbers for 30 s, then shortcuts resume.
 - [ ] Emergency: Ctrl+Alt+Shift+F12 turns shortcuts off immediately and shows a notification.
 - [ ] Alt-trigger setting: modifier + 1–9 fires keys on a keyboard with no keypad.
-- [ ] Hotkey clash: register Ctrl+Alt+F9 in another app first. NumDeck shows a hotkey error instead of failing silently.
+- [ ] Hotkey clash: register Ctrl+Alt+F9 in another app first. NineDeck shows a hotkey error instead of failing silently.
 - [ ] Profile hotkeys switch profiles from any app.
 - [ ] Elevated window focused (Task Manager, or an admin cmd): note behaviour. Expected: keys pass through, because UIPI blocks the hook. See limitations.
-- [ ] UAC prompt / secure desktop: NumDeck does not interfere.
+- [ ] UAC prompt / secure desktop: NineDeck does not interfere.
 - [ ] Remote Desktop and VM windows: note behaviour.
 
 ## 3. Actions
@@ -117,10 +117,10 @@ monitors at different scaling.
 
 ## 4. Overlay
 
-- [ ] The NumDeck tab sits on the right edge, centred. Clicking it opens the deck beside it; clicking again or × closes it.
+- [ ] The NineDeck tab sits on the right edge, centred. Clicking it opens the deck beside it; clicking again or × closes it.
 - [ ] Defaults: opacity 50 %, clicks pass through the deck, and pressing a keypad key pops it up briefly.
 - [ ] Opening the deck moves the icon into its header, above the deck; clicking it there minimises the deck.
-- [ ] The icon shows only while the NumDeck window is closed to the tray or minimised, and hides when it reopens.
+- [ ] The icon shows only while the NineDeck window is closed to the tray or minimised, and hides when it reopens.
 - [ ] With "Click through the deck" off, clicking a key on the deck runs it, and focus stays in the window you were using.
 - [ ] Dragging the tab to each edge (and to a second monitor) snaps it there; the spot is saved after a restart.
 - [ ] Dragging the deck's corner grip resizes it; Settings › Overlay › Deck size follows.
@@ -140,11 +140,11 @@ monitors at different scaling.
   - switch profile
   - toggle shortcuts
   - show the overlay
-  - open NumDeck
+  - open NineDeck
   - quit
 - [ ] Close button hides to the tray. Minimize hides to the tray when that setting is on.
 - [ ] Restart explorer.exe: the tray icon comes back (`TaskbarCreated`).
-- [ ] Start with Windows: the HKCU Run value is created and removed. After sign-in NumDeck starts in the tray with `--minimized`.
+- [ ] Start with Windows: the HKCU Run value is created and removed. After sign-in NineDeck starts in the tray with `--minimized`.
 - [ ] Failure notification balloon appears when a key fails while the window is hidden.
 
 ## 6. Profiles and data
@@ -154,7 +154,7 @@ monitors at different scaling.
   - names are de-duplicated as "(2)"
   - `run_command` steps show "needs review" and refuse to run until approved
 - [ ] Import an invalid or oversized file: you get a clear error and nothing changes.
-- [ ] Corrupt `config.json` by hand, then start NumDeck:
+- [ ] Corrupt `config.json` by hand, then start NineDeck:
   - the backup is restored
   - a warning is shown
   - `config.corrupt-*.json` is kept
@@ -164,7 +164,7 @@ monitors at different scaling.
 ## 7. Performance and stability
 
 - [ ] Idle CPU is about 0 % and memory is noted, with the window hidden and with it shown.
-- [ ] Typing quickly in other apps shows no input lag with NumDeck running.
+- [ ] Typing quickly in other apps shows no input lag with NineDeck running.
 - [ ] Run for 8 hours or more with sleep and resume cycles: the hook still works and memory stays stable.
 - [ ] Logs rotate at 1 MB and contain no command text or typed text.
 

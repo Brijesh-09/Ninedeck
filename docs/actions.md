@@ -1,6 +1,6 @@
 # Action registry
 
-NumDeck separates **action types** from **presets**.
+NineDeck separates **action types** from **presets**.
 
 - **Action types** (`internal/actions/builtin.go`) are generic handlers, such as `open_url` and
   `run_command`. Each one carries:
@@ -12,7 +12,7 @@ NumDeck separates **action types** from **presets**.
 - **Presets** (`internal/actions/presets.go`) are ready-made configurations of those types, such as
   "New Google Meet" (`open_url` with `https://meet.google.com/new`) or "Next virtual desktop"
   (`system` with `desktop_next`). Presets have no code of their own.
-- **Each OS gets its own wording and choices.** The registry is built for the OS NumDeck runs on
+- **Each OS gets its own wording and choices.** The registry is built for the OS NineDeck runs on
   (`platform.Current`). Labels come from `osText(windows, mac)`. Select options and fields carry an
   `OS` tag (`"windows"`, `"darwin"`, or empty for both), and the UI hides the other system's.
   Validation still accepts every option, so a profile made on the other system loads. When such
@@ -42,7 +42,7 @@ Every result has a status:
 | Status | Meaning |
 | --- | --- |
 | `completed` | The effect is known to have happened. |
-| `launched` | A process or URL was started, and NumDeck can't observe what happens next. |
+| `launched` | A process or URL was started, and NineDeck can't observe what happens next. |
 | `failed` | The action failed. |
 | `cancelled` | The run was cancelled. |
 | `skipped` | The step did not run. |

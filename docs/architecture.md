@@ -1,6 +1,6 @@
 # Architecture
 
-NumDeck is a Wails v2 app with a Go backend and a React + TypeScript frontend, rendered in WebView2
+NineDeck is a Wails v2 app with a Go backend and a React + TypeScript frontend, rendered in WebView2
 on Windows and WKWebView on macOS.
 
 - Windows integration uses `golang.org/x/sys/windows` and direct Win32 calls, with no cgo.
@@ -9,7 +9,7 @@ on Windows and WKWebView on macOS.
 
 ## Why Wails v2
 
-Wails v2 is the stable release line. The features NumDeck needs are already there:
+Wails v2 is the stable release line. The features NineDeck needs are already there:
 
 - `SingleInstanceLock`
 - a custom `WindowClassName`
@@ -36,7 +36,7 @@ internal/
   tray/             Shell_NotifyIcon tray icon and menu; minimize-to-tray window subclass
   startup/          HKCU\…\Run registration
   logging/          slog to rotating file
-cmd/numdeck-probe/  Console prototype for validating the hook on real hardware
+cmd/ninedeck-probe/  Console prototype for validating the hook on real hardware
 frontend/           React app (Vite, Tailwind v4, shadcn-style components, Zustand)
 ```
 
@@ -76,7 +76,7 @@ Other goroutines reach the thread with `loop.Invoke` (synchronous) or `loop.Post
 2. **Matching.** A key is a candidate when all of these hold:
    - Its scan code is 0x47–0x51 (the keypad block) and it doesn't have the extended flag.
      This matches both `VK_NUMPAD7` and `VK_HOME`, so it works in either Num Lock state.
-   - It is not NumDeck's own injected input: `dwExtraInfo` is not `InjectedMarker`.
+   - It is not NineDeck's own injected input: `dwExtraInfo` is not `InjectedMarker`.
    - No Ctrl, Alt, Shift or Win key is held. Windows' fake-shift events are ignored when tracking this.
    - Shortcut mode is active: Num Lock is on, or toggle mode is on, and no bypass is running.
    - The active profile has that key assigned.
@@ -122,7 +122,7 @@ internal/overlay/           overlay_darwin.go + symbols.go: handle and deck NSPa
                             reports clicks, drops and resizes back through ndGoOverlay. nd_watch_windows
                             reports the main window's visibility and replaces Wails' close handler so the
                             close button orders the window out instead of hiding the whole app
-internal/startup/           startup_darwin.go: ~/Library/LaunchAgents/app.numdeck.launcher.plist
+internal/startup/           startup_darwin.go: ~/Library/LaunchAgents/app.ninedeck.launcher.plist
 app_darwin.go               Accessibility check, polling and the System Settings prompt
 ```
 
@@ -141,8 +141,8 @@ app_darwin.go               Accessibility check, polling and the System Settings
 - **Num Lock.**
   - Macs have no Num Lock state. `Hook` calls `Engine.UseSoftNumLock()`, so keypad keys no longer
     infer the state.
-  - Clear (0x47), which is the Num Lock key on PC keypads, flips NumDeck's own state.
-- **Own input.** Events NumDeck posts carry `0x4E554D44` ("NUMD") in
+  - Clear (0x47), which is the Num Lock key on PC keypads, flips NineDeck's own state.
+- **Own input.** Events NineDeck posts carry `0x4E554D44` ("NUMD") in
   `kCGEventSourceUserData`. The tap passes them through, like `dwExtraInfo` on Windows.
 - **Resilience.** When macOS disables the tap (`kCGEventTapDisabledByTimeout` or `ByUserInput`),
   the callback re-enables it and the engine clears held-key state.
@@ -210,7 +210,7 @@ app_darwin.go               Accessibility check, polling and the System Settings
 
 ## Security model
 
-- Actions run with the user's privileges. NumDeck never asks for elevation.
+- Actions run with the user's privileges. NineDeck never asks for elevation.
 - `run_command` and `run_script` are marked dangerous:
   - Imported profiles mark such steps `needsReview`.
   - The executor refuses to run them until the user approves the key.

@@ -28,7 +28,7 @@ needs the manual pass in [windows-testing-checklist.md](windows-testing-checklis
 | Decision engine: keypad scan codes, Num Lock both states, modifiers, injected-input marker, repeat, paired suppression | ✅ | `internal/keyboard/engine_test.go` |
 | `WH_KEYBOARD_LL` hook on a dedicated message-loop thread | 🟡 | |
 | Hook reinstall on unlock, resume and shortcut re-enable | 🟡 | |
-| Hook probe console app (`cmd/numdeck-probe`) | 🟡 | Run it before the full app |
+| Hook probe console app (`cmd/ninedeck-probe`) | 🟡 | Run it before the full app |
 | Activation modes: Num Lock, toggle | ✅ / 🟡 | Logic is tested; the hotkeys are untested on Windows |
 | Global hotkeys: toggle, bypass, emergency, overlay, profile, alt-trigger | 🟡 | `RegisterHotKey`; conflicts surface in the UI |
 | Temporary bypass, emergency disable | ✅ / 🟡 | |
@@ -95,7 +95,7 @@ needs the manual pass in [windows-testing-checklist.md](windows-testing-checklis
 
 | Item | Status | Notes |
 | --- | --- | --- |
-| macOS build (`wails build -platform darwin/arm64`) | ✅ | `NumDeck.app`, bundle id `app.numdeck`, macOS 11+, ad-hoc signed |
+| macOS build (`wails build -platform darwin/arm64`) | ✅ | `NineDeck.app`, bundle id `app.ninedeck`, macOS 11+, ad-hoc signed |
 | OS-aware actions, presets, templates and default hotkeys | ✅ | Go tests: `TestMacMetadata`, `TestMacExecution`, `TestMacCommandRuns`, `TestMacPresets`, `TestTemplatesPerOS` |
 | Chord ↔ Mac key code mapping, Carbon modifiers, ⌃⌥⇧⌘ display | ✅ | `TestMacMapping`, `TestDisplayChord` |
 | Keypad decision logic (`DecideMac`, Clear as soft Num Lock) | ✅ | `TestDecideMac` |

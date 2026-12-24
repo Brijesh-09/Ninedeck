@@ -7,11 +7,11 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/download/windows", "destination": "https://github.com/Brijesh-09/Numdeck/releases/latest/download/NumDeck-Setup.exe", "permanent": false },
-    { "source": "/download/windows-portable", "destination": "https://github.com/Brijesh-09/Numdeck/releases/latest/download/NumDeck.exe", "permanent": false },
-    { "source": "/download/mac", "destination": "https://github.com/Brijesh-09/Numdeck/releases/latest/download/NumDeck-macOS.zip", "permanent": false },
+    { "source": "/download/windows", "destination": "https://github.com/Brijesh-09/NineDeck/releases/latest/download/NineDeck-Setup.exe", "permanent": false },
+    { "source": "/download/windows-portable", "destination": "https://github.com/Brijesh-09/NineDeck/releases/latest/download/NineDeck.exe", "permanent": false },
+    { "source": "/download/mac", "destination": "https://github.com/Brijesh-09/NineDeck/releases/latest/download/NineDeck-macOS.zip", "permanent": false },
     { "source": "/download", "destination": "/#download", "permanent": false },
-    { "source": "/github", "destination": "https://github.com/Brijesh-09/Numdeck", "permanent": false }
+    { "source": "/github", "destination": "https://github.com/Brijesh-09/NineDeck", "permanent": false }
   ],
   "headers": [
     {
