@@ -1,0 +1,60 @@
+/* Christmas theme. season.js turns it on by date; nothing here applies otherwise. */
+.season { display: none; }
+[data-season=christmas] { --accent: #c8291f; --accent-ink: #a51d15; --case: #1c3a2c; --case-2: #24483a; --pine: #1c3a2c; --gold: #e9b44c; }
+
+/* Greeting */
+[data-season=christmas] .season { display: block; background: #a51d15; color: #fff; font-size: 14.5px; }
+.season .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2px 20px; padding-block: 8px; }
+.season button { background: none; border: 0; padding: 4px 0; color: #fff; font-size: 13.5px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.season :focus-visible { outline-color: #fff; }
+[data-greeting=christmas] .ny, [data-greeting=newyear] .xmas { display: none; }
+
+/* String of lights under the menu, in two halves that take turns */
+[data-season=christmas] .nav { position: relative; z-index: 2; background: var(--paper); border-bottom-color: #12241b; }
+[data-season=christmas] .nav::before, [data-season=christmas] .nav::after { content: ""; position: absolute; inset: 100% 0 auto; height: 30px; pointer-events: none; background: repeat-x center top / 240px 30px; }
+[data-season=christmas] .nav::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='30' viewBox='0 0 240 30'%3E%3Cpath d='M0 2q30 14 60 0' fill='none' stroke='%2312241b' stroke-width='1.6'/%3E%3Cpath d='M60 2q30 14 60 0' fill='none' stroke='%2312241b' stroke-width='1.6'/%3E%3Cpath d='M120 2q30 14 60 0' fill='none' stroke='%2312241b' stroke-width='1.6'/%3E%3Cpath d='M180 2q30 14 60 0' fill='none' stroke='%2312241b' stroke-width='1.6'/%3E%3Crect x='27.5' y='8' width='5' height='5' rx='1' fill='%2312241b'/%3E%3Cpath d='M25.5 16a4.5 4.5 0 0 1 9 0c0 4-2.5 7-4.5 9c-2-2-4.5-5-4.5-9z' fill='%23c8291f'/%3E%3Crect x='147.5' y='8' width='5' height='5' rx='1' fill='%2312241b'/%3E%3Cpath d='M145.5 16a4.5 4.5 0 0 1 9 0c0 4-2.5 7-4.5 9c-2-2-4.5-5-4.5-9z' fill='%234f9a6b'/%3E%3C/svg%3E"); }
+[data-season=christmas] .nav::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='30' viewBox='0 0 240 30'%3E%3Crect x='87.5' y='8' width='5' height='5' rx='1' fill='%2312241b'/%3E%3Cpath d='M85.5 16a4.5 4.5 0 0 1 9 0c0 4-2.5 7-4.5 9c-2-2-4.5-5-4.5-9z' fill='%23e9b44c'/%3E%3Crect x='207.5' y='8' width='5' height='5' rx='1' fill='%2312241b'/%3E%3Cpath d='M205.5 16a4.5 4.5 0 0 1 9 0c0 4-2.5 7-4.5 9c-2-2-4.5-5-4.5-9z' fill='%23f7f2e6'/%3E%3C/svg%3E"); animation: lights 3.6s ease-in-out infinite; }
+@keyframes lights { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.still .nav::after { animation-play-state: paused !important; }
+[data-season=christmas] .mark { position: relative; }
+[data-season=christmas] .nav .mark::before { content: ""; position: absolute; left: -7px; top: -8px; width: 25px; height: 18px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 22'%3E%3Cpath d='M4 17C6 7 14 1 24 5C22 6 23 9 24 17Z' fill='%23c8291f'/%3E%3Crect x='1' y='15' width='26' height='6' rx='3' fill='%23fff' stroke='%23d5cfc2' stroke-width='.8'/%3E%3Ccircle cx='25.5' cy='6' r='3.3' fill='%23fff' stroke='%23d5cfc2' stroke-width='.8'/%3E%3C/svg%3E") center / contain no-repeat; transform: rotate(-14deg); z-index: 1; }
+
+/* Hero */
+[data-season=christmas] .hero { position: relative; background: var(--pine); color: #f6f1e6; }
+[data-season=christmas] .hero .wrap { position: relative; }
+.snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+[data-season=christmas] .hero h1 em { color: var(--gold); }
+[data-season=christmas] .hero .lede { color: #e2ddcf; }
+[data-season=christmas] .hero .avail, [data-season=christmas] .hero .hint { color: #c3ccbf; }
+[data-season=christmas] .hero .avail b { color: #f6f1e6; }
+[data-season=christmas] .hero .btn { background: #c8291f; color: #fff; box-shadow: 0 3px 0 #7c140e; }
+[data-season=christmas] .hero .btn:hover { background: #b3231a; }
+[data-season=christmas] .hero .btn:active { box-shadow: 0 0 0 #7c140e; }
+[data-season=christmas] .hero .btn .k { color: #fff; }
+[data-season=christmas] .hero :focus-visible { outline-color: var(--gold); }
+
+/* Keypad: red case, green Enter, snow that falls off a key when it's pressed */
+[data-season=christmas] .pad { position: relative; background: linear-gradient(180deg, #a8251c, #8e1c15 30%); box-shadow: 0 1px 0 rgba(255,255,255,.14) inset, 0 30px 50px -20px rgba(0,0,0,.55), 0 2px 0 #5a100b; }
+[data-season=christmas] .pad::before { content: ""; position: absolute; left: 0; right: 0; top: -9px; height: 24px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 30' preserveAspectRatio='none'%3E%3Cpath d='M4 20C6 6 20 3 40 4C90 1 130 5 180 3C240 0 300 5 350 3C380 2 394 6 396 20C390 27 384 18 374 17C362 16 360 26 346 24C334 22 332 14 314 14C296 14 296 21 276 20C258 19 256 12 236 13C214 14 214 25 192 23C176 21 176 13 156 13C136 13 136 20 118 19C100 18 98 12 80 13C64 14 62 25 46 23C34 21 34 16 24 17C14 18 10 27 4 20Z' fill='%23fff'/%3E%3C/svg%3E") center / 100% 100% no-repeat; pointer-events: none; }
+[data-season=christmas] .lamps { padding-top: 8px; }
+[data-season=christmas] .lamp { color: #f0c9c4; }
+[data-season=christmas] .lamp i { background: #5f130e; }
+[data-season=christmas] .lamp.on i { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+[data-season=christmas] .lamp-profile { color: #f8e4e1; }
+[data-season=christmas] #keys .cap::before { content: ""; position: absolute; left: -1px; right: -1px; top: -5px; height: 11px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9C4 3 14 2 26 3C44 0 60 3 76 2C88 1 96 3 97 9C94 13 90 8 82 8C74 8 72 13 64 12C56 11 54 7 44 7C34 7 32 12 23 11C15 10 12 7 9 9C6 12 4 12 3 9Z' fill='%23fff'/%3E%3C/svg%3E") center / 100% 100% no-repeat; pointer-events: none; transition: opacity 1.4s 4s; }
+[data-season=christmas] #keys .cap:nth-child(even)::before { transform: scaleX(-1); }
+[data-season=christmas] #keys .cap.down::before, [data-season=christmas] #keys .cap:active::before { opacity: 0; transition: none; }
+[data-season=christmas] #keys .cap { box-shadow: 0 1px 0 #fff inset, 0 -3px 0 rgba(60,50,30,.07) inset, 0 4px 0 #cbbfb0, 0 6px 8px rgba(60,0,0,.35); }
+[data-season=christmas] #keys .cap.enter { background: linear-gradient(180deg, #37775a, #2a6148); box-shadow: 0 1px 0 rgba(255,255,255,.25) inset, 0 4px 0 #173a2a, 0 6px 8px rgba(60,0,0,.35); }
+
+/* Dark areas and small touches */
+[data-season=christmas] .dark { --accent: #e9b44c; }
+[data-season=christmas] .dark .label, [data-season=christmas] .ov-cap { color: #b3c0b4; }
+[data-season=christmas] .facts, [data-season=christmas] .facts li { border-color: #3a5a4a; }
+[data-season=christmas] .coffee p { color: #d5ddd2; }
+[data-season=christmas] .coffee .btn { box-shadow: 0 3px 0 #64100b; }
+[data-season=christmas] .coffee .btn:hover { background: #8e1c15; }
+[data-season=christmas] main:not(:has(.hero)) { padding-top: 16px; }
+@media (max-width: 860px) { [data-season=christmas] .hero .wrap { padding-top: 64px; } }
+[data-season=christmas] main .btn .k { color: var(--gold); }
+[data-season=christmas] main .hero .btn .k { color: #fff; }

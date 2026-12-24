@@ -33,6 +33,12 @@ The link then also appears in the footer and on the privacy page.
 | `siteUrl` | `SITE_URL` | only if the address should differ from Vercel's production domain |
 | `buyMeACoffee` | `BUY_ME_A_COFFEE_URL` | the tip link |
 
+## Christmas theme
+
+`season.js` and `season.css` dress the site up from 1 December to 1 January, by the visitor's own
+date. Preview with `?season=christmas` or `?season=off`. To remove it, delete both files, their two
+lines in `src/layout.html` and the `season` block below them.
+
 ## Short links
 
 `/download/windows`, `/download/windows-portable`, `/download/mac` and `/github` redirect to the
