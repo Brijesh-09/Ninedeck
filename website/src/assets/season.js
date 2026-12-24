@@ -8,6 +8,58 @@
   root.dataset.season = 'christmas';
   root.dataset.greeting = (month === 12 && day > 26) || month === 1 ? 'newyear' : 'christmas';
 
+  // A present to open, on the first visit to the home page and always at /gift.
+  // home.js also listens for 1-9, so the present takes key presses first.
+  const giftLink = location.pathname === '/gift', SEEN = 'ninedeck-present-opened';
+  let seen = false;
+  try { seen = !!localStorage.getItem(SEEN); } catch { /* storage is blocked */ }
+  if (giftLink || (location.pathname === '/' && !location.hash && !seen)) root.dataset.gift = 'closed';
+
+  function present() {
+    const gift = document.querySelector('#gift'), box = document.querySelector('#gift-open'), skip = document.querySelector('#gift-skip');
+    const rest = [...document.body.children].filter(e => e !== gift), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    rest.forEach(e => { e.inert = true; });
+    gift.focus({ preventScroll: true });
+    if (!calm) snowfall(gift, '255,255,255', .8);
+
+    function finish() {
+      delete root.dataset.gift; gift.remove();
+      rest.forEach(e => { e.inert = false; });
+      if (giftLink) history.replaceState(null, '', '/');
+    }
+    function leave(open) {
+      if (root.dataset.gift !== 'closed') return;
+      removeEventListener('keydown', onKey, true);
+      try { localStorage.setItem(SEEN, '1'); } catch { /* shown again next time */ }
+      root.dataset.gift = 'open';
+      if (open && !calm) burst(gift, box);
+      gift.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, delay: open && !calm ? 800 : 0, fill: 'forwards' }).finished.then(finish, finish);
+    }
+    function onKey(e) {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.key === 'Tab') return;
+      e.stopImmediatePropagation();
+      if (e.key === 'Escape') leave(false);
+      else if (/^[1-9]$/.test(e.key) || (/^(Enter| )$/.test(e.key) && !e.target.closest('button'))) leave(true);
+    }
+    addEventListener('keydown', onKey, true);
+    box.addEventListener('click', () => leave(true));
+    skip.addEventListener('click', () => leave(false));
+  }
+
+  // Nine keys jump out of the box.
+  function burst(gift, box) {
+    const r = box.getBoundingClientRect(), reach = Math.min(innerWidth * .42, 430);
+    for (let i = 0; i < 9; i++) {
+      const k = document.createElement('span'); k.className = 'gift-key'; k.textContent = i + 1; k.setAttribute('aria-hidden', 'true');
+      k.style.left = r.left + r.width / 2 + 'px'; k.style.top = r.top + r.height * .4 + 'px'; gift.append(k);
+      const x = (i - 4) / 4 * reach, up = 150 + (4 - Math.abs(i - 4)) * 38 + Math.random() * 40, turn = (i - 4) * 28 + Math.random() * 30;
+      k.animate([{ transform: 'translate(-50%,0) scale(.3)', opacity: 0 }, { opacity: 1, offset: .12 },
+        { transform: `translate(calc(-50% + ${x * .75}px),${-up}px) rotate(${turn * .7}deg) scale(1.1)`, offset: .5, easing: 'ease-in' },
+        { transform: `translate(calc(-50% + ${x}px),${120 - up * .3}px) rotate(${turn}deg) scale(1)`, opacity: 1 }],
+        { duration: 1000, delay: 130 + Math.random() * 70, easing: 'cubic-bezier(.15,.7,.3,1)', fill: 'both' });
+    }
+  }
+
   // Two flakes drawn once and reused: a soft dot and a six-armed crystal.
   function sprite(color, crystal) {
     const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = c.height = 64; g.translate(32, 32);
@@ -82,6 +134,7 @@
 
   addEventListener('DOMContentLoaded', () => {
     const button = document.querySelector('#still'), hero = document.querySelector('.hero');
+    if (root.dataset.gift) present();
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { button.hidden = true; return; }
 
     const starts = [];

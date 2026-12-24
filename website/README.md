@@ -39,6 +39,9 @@ The link then also appears in the footer and on the privacy page.
 date. Preview with `?season=christmas` or `?season=off`. To remove it, delete both files, their two
 lines in `src/layout.html` and the `season` block below them.
 
+On a first visit to the home page there is a present to open. `/gift` always shows it and has its own
+link preview (`og-gift.jpg`), so share that address. Outside the season `/gift` is just the home page.
+
 ## Short links
 
 `/download/windows`, `/download/windows-portable`, `/download/mac` and `/github` redirect to the

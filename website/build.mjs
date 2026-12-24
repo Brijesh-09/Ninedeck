@@ -60,10 +60,16 @@ for (const f of fs.readdirSync(path.join(src, 'pages')).filter(f => f.endsWith('
   const [, head, body] = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(fs.readFileSync(path.join(src, 'pages', f), 'utf8'));
   const meta = JSON.parse(head), name = f.slice(0, -5);
   const url = site + (name === 'index' ? '/' : `/${name}`);
-  const page = { title: esc(meta.title), description: esc(meta.description), url, home: name === 'index' ? '1' : '', noindex: meta.noindex ? '1' : '' };
+  const page = { title: esc(meta.title), description: esc(meta.description), url, canonical: url, gift: '', home: name === 'index' ? '1' : '', noindex: meta.noindex ? '1' : '' };
   page.content = fill(body, page, f);
   fs.writeFileSync(path.join(out, f), fill(layout, page, 'layout.html'));
   if (!meta.noindex) urls.push(url);
+
+  // /gift is the home page with its own link preview; it always shows the present (see season.js).
+  if (name === 'index') {
+    const gift = { ...page, title: 'A Christmas present for your keyboard', description: 'Open it to see what your number pad can do. Free for Windows and macOS.', url: `${site}/gift`, gift: '1' };
+    fs.writeFileSync(path.join(out, 'gift.html'), fill(layout, gift, 'layout.html'));
+  }
 }
 
 fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);

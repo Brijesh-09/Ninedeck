@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{title}}</title>
 <meta name="description" content="{{description}}">
-{{#if noindex}}<meta name="robots" content="noindex">{{else}}<link rel="canonical" href="{{url}}">{{/if}}
+{{#if noindex}}<meta name="robots" content="noindex">{{else}}<link rel="canonical" href="{{canonical}}">{{/if}}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NineDeck">
 <meta property="og:title" content="{{title}}">
 <meta property="og:description" content="{{description}}">
 <meta property="og:url" content="{{url}}">
-<meta property="og:image" content="{{site}}{{asset og.png}}">
+<meta property="og:image" content="{{site}}{{#if gift}}{{asset og-gift.jpg}}{{else}}{{asset og.png}}{{/if}}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="NineDeck: nine keys, a hundred possibilities. Free for Windows and macOS.">
+<meta property="og:image:alt" content="{{#if gift}}A wrapped Christmas present from NineDeck.{{else}}NineDeck: nine keys, a hundred possibilities. Free for Windows and macOS.{{/if}}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f3f0e9">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -34,6 +34,13 @@
 {{#if home}}<script src="{{asset home.js}}" defer></script>{{/if}}
 </head>
 <body>
+{{#if home}}<div class="gift" id="gift" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="gift-title">
+  <p class="gift-tag mono">To: you<br>From: NineDeck</p>
+  <p class="gift-title" id="gift-title">A present for your keypad.</p>
+  <button type="button" class="box" id="gift-open" aria-label="Open the present"><span class="box-body"></span><span class="box-lid"></span><span class="box-bow"></span></button>
+  <p class="gift-hint" aria-hidden="true"><span class="on-mouse">Click the present to open it</span><span class="on-touch">Tap the present to open it</span></p>
+  <button type="button" class="gift-skip" id="gift-skip">Skip</button>
+</div>{{/if}}
 <a class="skip" href="#main">Skip to content</a>
 <div class="season" role="region" aria-label="Season's greetings"><div class="wrap"><span><span class="xmas">Merry Christmas from NineDeck.</span><span class="ny">Happy New Year from NineDeck.</span></span><button type="button" id="still">Pause snow and lights</button></div></div>
 <header class="nav">
