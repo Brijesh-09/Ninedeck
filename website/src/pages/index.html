@@ -1,0 +1,266 @@
+---
+{"title":"NumDeck: nine keys, a hundred possibilities","description":"NumDeck turns the numeric keypad you already have into a shortcut deck. Open apps, run workflows and control your desktop. Free for Windows and macOS."}
+---
+<!-- Hero -->
+<div class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Nine keys.<br><em>A hundred possibilities.</em></h1>
+      <p class="lede">Turn your numeric keypad into a shortcut deck. Open apps, run workflows and control your desktop without buying another device.</p>
+      <a class="btn" id="hero-dl" href="#download"><span id="hero-dl-t">Download NumDeck</span> <span class="k" aria-hidden="true">↓</span></a>
+      <p class="avail mono"><b>Free and open source.</b> No account.<br>Windows 10/11 and macOS 11+<span id="hero-after" hidden> · <a href="/guide">How to install</a></span></p>
+    </div>
+
+    <div class="pad-wrap" data-demo="hero">
+      <div class="pad" id="pad">
+        <div class="lamps">
+          <span class="lamp on" id="lamp-num"><i></i>NUM</span>
+          <span class="lamp"><i></i>CAPS</span>
+          <span class="lamp-profile mono">Productivity</span>
+        </div>
+        <div class="keys" id="keys" role="group" aria-label="Numeric keypad"></div>
+      </div>
+      <div class="readout" aria-live="polite"><span class="p">›</span><span class="t" id="readout">Press <b>1</b>–<b>9</b>. <span>Num Lock turns shortcuts off.</span></span></div>
+      <p class="hint mono">Works with your keyboard too: <kbd>1</kbd>–<kbd>9</kbd>, <kbd>Num Lock</kbd></p>
+    </div>
+  </div>
+</div>
+
+<!-- How it works -->
+<section id="how">
+  <div class="wrap sec">
+    <div class="sec-head">
+      <div class="label">How it works</div>
+      <h2>One key press, three steps.</h2>
+      <p>NumDeck runs in the background. It catches keypad keys 1–9, looks them up in your active profile and runs what you assigned. Every other key works as usual.</p>
+    </div>
+
+    <div class="trace dim" id="trace">
+      <div class="stage-col"><span class="num">01</span><h3>You press a key</h3><p>On the keypad, in any app. The app you're in keeps focus.</p><div class="val" id="tv1">Numpad 8</div></div>
+      <div class="stage-col"><span class="num">02</span><h3>NumDeck looks it up</h3><p>Each profile maps nine keys. Switch profiles with a hotkey or from the tray.</p><div class="val" id="tv2">Productivity · key 8</div></div>
+      <div class="stage-col"><span class="num">03</span><h3>The action runs</h3><p>A link, an app, a hotkey, a media key, some text, or several of these in a row.</p><div class="val" id="tv3">open mail.google.com</div></div>
+    </div>
+    <div class="trace-foot mono"><span>Unassigned keys type their number as usual.</span><span>Holding a key runs it once.</span></div>
+
+    <div class="film" id="demo" style="margin-top:clamp(56px,7vw,88px)">
+      <ol class="beats" id="beats">
+        <li><button type="button" data-t="0" aria-current="true"><b>Drag an action onto a key</b><span>Search the library, drop it, done.</span></button></li>
+        <li><button type="button" data-t="6.5" aria-current="false"><b>Switch profiles</b><span>Nine different keys for each kind of work.</span></button></li>
+        <li><button type="button" data-t="9.7" aria-current="false"><b>Put several steps on one key</b><span>Five steps in order, tested in the editor.</span></button></li>
+      </ol>
+      <div>
+        <div class="frame"><div class="bar"><i></i><i></i><i></i><span>NumDeck · Keypad</span></div>
+          <video id="film" muted loop playsinline controls preload="none" width="1760" height="1100" poster="{{asset demo-poster.jpg}}" aria-label="Screen recording of NumDeck, without sound: Spotify is dragged from the action library onto key 6, the profile changes from Productivity to Developer, and the five-step Start work workflow is opened and tested."><source src="{{asset numdeck-demo.mp4}}" type="video/mp4"></video>
+        </div>
+        <p class="film-cap mono">The NumDeck app on macOS. 17 seconds, no sound.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Floating deck -->
+<section class="dark" id="overlay">
+  <div class="wrap sec" data-demo="overlay">
+    <div class="ov">
+      <div>
+        <div class="label">The floating deck</div>
+        <h2 style="margin:14px 0 22px">It lives on the edge of your screen.</h2>
+        <p style="color:#c9c3b8;margin-bottom:28px">A small icon sits on the screen edge. Click it to see your keys. The icon moves into the deck's header; click it there and the deck shrinks back.</p>
+        <ul class="facts">
+          <li><span class="mono">50%</span><span>Half see-through by default, so you can still read what's behind it.</span></li>
+          <li><span class="mono">CLICKS</span><span>Go straight through to your work. It never takes focus.</span></li>
+          <li><span class="mono">KEYPRESS</span><span>The deck pops up for a moment and lights the key that ran.</span></li>
+          <li><span class="mono">EDGE</span><span>Drag the icon to any edge, on any display.</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="desk closed" id="desk" style="--op:.5">
+          <div class="menu"></div>
+          <div class="w" data-t="Docs" style="left:6%;top:14%;width:46%;height:62%"></div>
+          <div class="w" data-t="Mail" style="left:28%;top:34%;width:36%;height:52%"></div>
+          <div class="deck" id="deck" aria-hidden="true">
+            <div class="dh"><span style="width:18px;flex:none"></span><span class="t">Productivity</span><span class="st"></span></div>
+            <div class="dg" id="dg"></div>
+          </div>
+          <button class="tab" id="tab" aria-label="Open the deck" aria-expanded="false"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></button>
+        </div>
+        <div class="ctrl">
+          <label>Opacity <input type="range" id="op" min="20" max="100" value="50" aria-label="Deck opacity"> <span id="opv">50%</span></label>
+          <span class="seg" role="group" aria-label="Screen edge"><button id="edge-l" aria-pressed="false">Left</button><button id="edge-r" aria-pressed="true">Right</button></span>
+          <span>Press <kbd>1</kbd>–<kbd>9</kbd> to see it pop up</span>
+        </div>
+        <p class="ov-cap">A working model of the deck, laid out like the app. The icon and deck colours are the app's own.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Workflow -->
+<section id="workflow">
+  <div class="wrap sec" data-demo="workflow">
+    <div class="wf">
+      <div>
+        <div class="label">Workflows</div>
+        <h2 style="margin:14px 0 18px">Press 7. Your workday opens.</h2>
+        <p class="lede" style="font-size:17px">One key can run several steps in order. This is the <b>Start work</b> key from the Developer template.</p>
+        <div class="wf-run">
+          <button class="cap solo" id="run7" aria-label="Press key 7 to run Start work"><span class="n">7</span><span class="a">Start work</span></button>
+          <span class="mono" id="run-state">Click it, or press 7.</span>
+        </div>
+        <ol class="steps" id="steps"></ol>
+        <p class="wf-note">You can test each step on its own, choose whether to stop or carry on when one fails, and set a timeout. A running workflow can be cancelled.</p>
+      </div>
+      <div class="launch" id="launch" aria-hidden="true">
+        <div class="empty" id="launch-empty">Your desktop</div>
+      </div>
+    </div>
+    <figure class="wf-shot">
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><span>NumDeck · Edit key 7</span></div><img src="{{asset app-workflow.jpg}}" width="1760" height="1100" alt="The NumDeck key editor showing the Start work workflow: Open Slack, Open Gmail, Wait 2 s, VS Code, Terminal" loading="lazy"></div>
+      <figcaption class="mono">The same workflow in the NumDeck editor (macOS).</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Profiles -->
+<section id="profiles">
+  <div class="wrap sec" data-demo="profiles">
+    <div class="sec-head">
+      <div class="label">Profiles</div>
+      <h2>Different nine keys for different work.</h2>
+      <p>NumDeck comes with five profiles to start from. Change any key, or make your own. Try dragging an action from the right onto a key.</p>
+    </div>
+    <div class="pf">
+      <ul class="plist" id="plist" role="tablist" aria-label="Profiles"></ul>
+      <div>
+        <div class="legend" id="legend"></div>
+        <p class="legend-foot mono" id="legend-foot">Drag an action onto a key.</p>
+      </div>
+      <div class="lib">
+        <h3>Action library</h3>
+        <p>A few of the built-in actions.</p>
+        <div class="chips" id="chips"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Free -->
+<section id="free">
+  <div class="wrap sec">
+    <div class="sec-head">
+      <div class="label">Price</div>
+      <h2>All of it is free.</h2>
+      <p>There is no paid version, trial or account. The code is on <a href="{{repo}}">GitHub</a> under the MIT licence.</p>
+    </div>
+    <div class="free">
+      <div><div class="amt">$0</div><p class="sub">For personal use and for work.</p></div>
+      <ul>
+        <li>Keys 1–9 as shortcuts, in any app</li>
+        <li>Workflows with several steps on one key</li>
+        <li>As many profiles as you like, with five to start from</li>
+        <li>The floating deck</li>
+        <li>Global hotkeys, and a tray or menu bar icon</li>
+        <li>Import and export, with everything kept on your computer</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Support -->
+<section id="support">
+  <div class="wrap sec">
+    <div class="sec-head">
+      <div class="label">Support NumDeck</div>
+      <h2>If it saves you time, pass it on.</h2>
+      <p>NumDeck is built by one person. None of this is needed to use it.</p>
+    </div>
+    <div class="asks">
+      <div class="coffee">
+        <h3>Buy me a coffee</h3>
+        <p>A one-off tip if NumDeck is useful to you. Entirely optional: you get the same app either way.</p>
+        {{#if coffee}}<a class="btn" href="{{coffee}}" target="_blank" rel="noopener">Buy me a coffee</a>{{else}}<span class="btn wait">Coming soon</span>{{/if}}
+      </div>
+      <ul class="ways">
+        <li><a href="{{repo}}">Star it on GitHub</a><p>It helps other people find NumDeck.</p></li>
+        <li><a href="{{repo}}/issues/new">Report a problem or ask for an action</a><p>Say which system and keyboard you use.</p></li>
+        <li><a href="{{repo}}/issues">See what others have reported</a><p>Known problems and fixes are discussed there.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap sec faq">
+    <div>
+      <div class="label">FAQ</div>
+      <h2 style="margin-top:14px">Questions.</h2>
+    </div>
+    <div class="faq-list">
+      <details>
+        <summary>Can I still type numbers?</summary>
+        <p>Yes. Press <kbd>Num Lock</kbd> on Windows or <kbd>Clear</kbd> on a Mac keypad to switch shortcuts off, or use the "type numbers temporarily" hotkey. Keys you haven't assigned always type their number.</p>
+      </details>
+      <details>
+        <summary>I don't have a numeric keypad.</summary>
+        <p>You can set NumDeck to use a modifier with the number row instead, in Settings.</p>
+      </details>
+      <details>
+        <summary>Why does macOS ask for Accessibility access?</summary>
+        <p>macOS only lets an app see keypad presses outside its own window, and send keystrokes, after you allow it in Privacy &amp; Security → Accessibility. Opening apps and links works without it.</p>
+      </details>
+      <details>
+        <summary>Why does my computer warn me about NumDeck?</summary>
+        <p>Signing certificates cost money each year, and NumDeck doesn't have them yet. So Windows SmartScreen and macOS can't confirm who made it and warn you the first time. The <a href="/guide">guide</a> shows what to click. You can also <a href="{{dlSums}}">check the download's fingerprint</a>, or read the <a href="{{repo}}">source</a> and build it yourself.</p>
+      </details>
+      <details>
+        <summary>Is it really free?</summary>
+        <p>Yes, all of it. If you want to give something back, there's a <a href="#support">tip button</a>.</p>
+      </details>
+      <details>
+        <summary>Does NumDeck record what I type?</summary>
+        <p>No. It looks at key presses only to spot the keypad keys and hotkeys you've set, and it doesn't store or send them. The app has no analytics and makes no internet connections of its own. See <a href="/privacy">Privacy</a>.</p>
+      </details>
+      <details>
+        <summary>Where are my settings kept?</summary>
+        <p>On your computer, in <code>%LOCALAPPDATA%\NumDeck</code> on Windows and <code>~/Library/Application Support/NumDeck</code> on macOS. There's no account. You can export and import profiles in Settings.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- Download -->
+<section id="download">
+  <div class="wrap sec">
+    <div class="label">Download</div>
+    <h2 style="margin-top:14px">Give your keypad a job.</h2>
+    <p class="after">Version {{version}}, free. New to it? The <a href="/guide">guide</a> covers installing and your first key.</p>
+    <div class="rows">
+      <div class="row" id="row-win">
+        <div><h3>Windows</h3><p class="req mono">10 (1809+) or 11, 64-bit</p><p class="alt">No install: <a href="{{dlWinPortable}}">NumDeck.exe</a></p></div>
+        <ol>
+          <li>Run <b>NumDeck-Setup.exe</b>. It doesn't need admin rights.</li>
+          <li>If SmartScreen appears: More info → Run anyway.</li>
+          <li>Or install it from a terminal with <a href="https://scoop.sh">Scoop</a>:</li>
+        </ol>
+        <a class="btn" href="{{dlWin}}">NumDeck-Setup.exe <span class="k">↓</span></a>
+        <div class="cmd"><code>scoop bucket add numdeck https://github.com/Brijesh-09/Numdeck; scoop install numdeck/numdeck</code><button type="button" data-copy aria-label="Copy the command">Copy</button></div>
+      </div>
+      <div class="row" id="row-mac">
+        <div><h3>macOS</h3><p class="req mono">11 Big Sur or later · Apple silicon and Intel</p></div>
+        <ol>
+          <li>Unzip and move <b>NumDeck.app</b> to Applications.</li>
+          <li>Open it once. macOS blocks it, because it isn't notarized yet. Then choose <b>Open Anyway</b> in System Settings → Privacy &amp; Security.</li>
+          <li>Allow it in Privacy &amp; Security → Accessibility.</li>
+          <li>Or use <a href="https://brew.sh">Homebrew</a> for the first step:</li>
+        </ol>
+        <a class="btn" href="{{dlMac}}">NumDeck-macOS.zip <span class="k">↓</span></a>
+        <div class="cmd"><code>brew tap brijesh-09/numdeck https://github.com/Brijesh-09/Numdeck &amp;&amp; brew install --cask brijesh-09/numdeck/numdeck</code><button type="button" data-copy aria-label="Copy the command">Copy</button></div>
+      </div>
+    </div>
+    <div class="src mono">
+      <span>Or build it from source (Go, Node.js, Wails):</span>
+      <pre>git clone {{repo}}.git &amp;&amp; cd Numdeck &amp;&amp; wails build</pre>
+    </div>
+  </div>
+</section>

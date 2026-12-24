@@ -2,8 +2,9 @@
 
 ## Every release
 
-1. Set the same version in `wails.json` (`productVersion`), `internal/appinfo/appinfo.go` and
-   `frontend/package.json`, then commit and push.
+1. Set the same version in `wails.json` (`productVersion`), `internal/appinfo/appinfo.go`,
+   `frontend/package.json` and `website/config.json` (with its `releaseDate`). Add the changes to
+   `website/src/pages/changelog.html`, then commit and push.
 2. Optional: GitHub › Actions › Release › **Run workflow** builds and tests without publishing.
 3. Push the tag:
 
@@ -44,5 +45,5 @@ Package managers don't replace signing.
   needs the Accessibility permission again.
 - **Windows:** [SignPath Foundation](https://signpath.org/terms) signs open-source projects for
   free. It requires an existing release, an OSI-approved licence without commercial
-  dual-licensing, no proprietary components, and a code signing policy on the website. A paid
-  closed-source Pro version in the same project would not qualify.
+  dual-licensing, no proprietary components, and a code signing policy on the website. NumDeck is
+  free and MIT-licensed, so it can apply once the policy page exists.

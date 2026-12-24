@@ -36,6 +36,7 @@ def check(version):
         "wails.json": json.loads((ROOT / "wails.json").read_text())["info"]["productVersion"],
         "internal/appinfo/appinfo.go": re.search(r'Version = "([^"]+)"', go).group(1),
         "frontend/package.json": json.loads((ROOT / "frontend/package.json").read_text())["version"],
+        "website/config.json": json.loads((ROOT / "website/config.json").read_text())["version"],
     }
     wrong = {f: v for f, v in found.items() if v != version}
     if wrong:

@@ -28,3 +28,7 @@ frontend/tsconfig.tsbuildinfo
 
 # Release files assembled by the release workflow
 /dist/
+
+# Built website
+/website/dist/
+/website/.vercel/

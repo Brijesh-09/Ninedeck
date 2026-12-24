@@ -1,0 +1,96 @@
+---
+{"title":"NumDeck guide: install it and set up your first key","description":"How to install NumDeck on Windows and macOS, get past the first-launch warnings, assign your first key, update, uninstall and fix common problems."}
+---
+<div class="wrap doc">
+  <div class="doc-head">
+    <h1>Install NumDeck and set up your first key.</h1>
+    <p class="lede">It takes a few minutes. The first launch needs an extra click or two, because NumDeck isn't signed by Microsoft or Apple yet.</p>
+  </div>
+  <div class="doc-body">
+    <nav class="toc" aria-label="On this page">
+      <a href="#windows">Windows</a>
+      <a href="#mac">macOS</a>
+      <a href="#first-key">Your first key</a>
+      <a href="#numbers">Typing numbers</a>
+      <a href="#update">Updating</a>
+      <a href="#uninstall">Uninstalling</a>
+      <a href="#verify">Checking the download</a>
+      <a href="#problems">Fixing problems</a>
+    </nav>
+    <div class="prose">
+      <h2 id="windows">Windows</h2>
+      <p>You need Windows 10 (version 1809 or later) or Windows 11, 64-bit.</p>
+      <a class="btn" href="{{dlWin}}">NumDeck-Setup.exe <span class="k" aria-hidden="true">↓</span></a>
+      <ol>
+        <li>Run <b>NumDeck-Setup.exe</b>. It installs for your account only and doesn't need admin rights.</li>
+        <li>If you see "Windows protected your PC", choose <b>More info</b>, then <b>Run anyway</b>.</li>
+        <li>Open NumDeck from the Start menu. It keeps running in the system tray when you close its window.</li>
+      </ol>
+      <p>Prefer not to install? <a href="{{dlWinPortable}}">NumDeck.exe</a> is the whole app in one file. It needs Microsoft's WebView2, which Windows 11 already has.</p>
+      <p>With <a href="https://scoop.sh">Scoop</a>, in PowerShell:</p>
+      <div class="cmd"><code>scoop bucket add numdeck {{repo}}; scoop install numdeck/numdeck</code><button type="button" data-copy aria-label="Copy the Scoop command">Copy</button></div>
+
+      <h2 id="mac">macOS</h2>
+      <p>You need macOS 11 Big Sur or later. The same download works on Apple silicon and Intel Macs.</p>
+      <a class="btn" href="{{dlMac}}">NumDeck-macOS.zip <span class="k" aria-hidden="true">↓</span></a>
+      <ol>
+        <li>Unzip it and drag <b>NumDeck</b> into your Applications folder.</li>
+        <li>Open NumDeck. macOS says it can't check the app. Close that message.</li>
+        <li>Go to <b>System Settings → Privacy &amp; Security</b>, scroll down and choose <b>Open Anyway</b>. You only do this once per version.</li>
+        <li>In the same place, open <b>Accessibility</b> and switch NumDeck on. Newer versions of macOS call this "Device Control and Data Access". The keypad starts working within a few seconds.</li>
+      </ol>
+      <p>Accessibility access lets NumDeck notice keypad presses while you're in another app and send shortcuts for you. Without it, opening apps and links from the menu bar still works.</p>
+      <p>With <a href="https://brew.sh">Homebrew</a>, in Terminal (steps 2 to 4 still apply):</p>
+      <div class="cmd"><code>brew tap brijesh-09/numdeck {{repo}} &amp;&amp; brew install --cask brijesh-09/numdeck/numdeck</code><button type="button" data-copy aria-label="Copy the Homebrew command">Copy</button></div>
+
+      <h2 id="first-key">Your first key</h2>
+      <ol>
+        <li>Follow the short welcome screens and pick a profile to start from. <b>Productivity</b> is a good first choice.</li>
+        <li>Drag any action from the library on the right onto a key.</li>
+        <li>Press that key on your keypad. The action runs, whichever app you're in.</li>
+      </ol>
+      <p>To put several steps on one key, click the key and choose <b>Add action</b>. <b>Test</b> runs the steps straight away, so you can check them before you save.</p>
+
+      <h2 id="numbers">Typing numbers</h2>
+      <table>
+        <tr><th scope="col">You want to</th><th scope="col">Windows</th><th scope="col">Mac</th></tr>
+        <tr><td>Switch shortcuts off and type numbers</td><td><kbd>Num Lock</kbd></td><td><kbd>Clear</kbd> on the keypad</td></tr>
+        <tr><td>Type numbers for 30 seconds</td><td><kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>F11</kbd></td><td><kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>B</kbd></td></tr>
+        <tr><td>Turn everything off at once</td><td><kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>F12</kbd></td><td><kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>⇧</kbd> <kbd>⌘</kbd> <kbd>K</kbd></td></tr>
+      </table>
+      <p>These are the defaults. You can change them in Settings. Keys without an action always type their number, and so do 0 and the other keypad keys.</p>
+
+      <h2 id="update">Updating</h2>
+      <p>NumDeck doesn't check for updates. New versions are listed on the <a href="/changelog">changelog</a>. Install the new version over the old one. Your profiles stay.</p>
+      <p>On a Mac, choose <b>Open Anyway</b> again after updating. Then remove NumDeck from the Accessibility list and add it back. Until the app is signed, macOS treats each version as a new app.</p>
+
+      <h2 id="uninstall">Uninstalling</h2>
+      <h3>Windows</h3>
+      <p>Remove NumDeck in <b>Settings → Apps</b>. Your profiles stay in <code>%LOCALAPPDATA%\NumDeck</code>. Delete that folder to remove them too.</p>
+      <h3>macOS</h3>
+      <p>First turn off <b>Open at login</b> in NumDeck's settings and quit from the menu bar. Then move the app to the Bin. Your profiles stay in <code>~/Library/Application Support/NumDeck</code>. Delete that folder to remove them too.</p>
+
+      <h2 id="verify">Checking the download</h2>
+      <p>Each release comes with a list of fingerprints, <a href="{{dlSums}}">SHA256SUMS.txt</a>. If yours matches, the file is the one that was published.</p>
+      <p>Windows, in PowerShell:</p>
+      <div class="cmd"><code>Get-FileHash NumDeck-Setup.exe</code><button type="button" data-copy aria-label="Copy the PowerShell command">Copy</button></div>
+      <p>macOS, in Terminal:</p>
+      <div class="cmd"><code>shasum -a 256 NumDeck-macOS.zip</code><button type="button" data-copy aria-label="Copy the Terminal command">Copy</button></div>
+
+      <h2 id="problems">Fixing problems</h2>
+      <details id="keys-do-nothing"><summary>The keypad still types numbers</summary>
+        <p>Check that <b>Shortcut mode</b> is on in NumDeck's sidebar. On Windows, Num Lock must be on. On a Mac, press <kbd>Clear</kbd> once, and make sure NumDeck is allowed under Accessibility.</p></details>
+      <details id="mac-banner"><summary>macOS says NumDeck is allowed, but the banner is still there</summary>
+        <p>This happens after an update. In the Accessibility list, select NumDeck, remove it with the minus button, then add it again.</p></details>
+      <details id="admin-windows"><summary>Keys don't work in some Windows apps</summary>
+        <p>Windows keeps NumDeck out of apps that run as administrator, such as Task Manager. The keypad types numbers there.</p></details>
+      <details id="passwords"><summary>Keys don't work in password fields on a Mac</summary>
+        <p>macOS hides key presses from other apps while a password field is active. The keypad types normally there.</p></details>
+      <details id="no-keypad"><summary>My keyboard has no keypad</summary>
+        <p>In Settings, turn on <b>No keypad? Use the number row</b>. Then a modifier key with 1–9 runs your actions.</p></details>
+      <details id="antivirus"><summary>My antivirus flags NumDeck</summary>
+        <p>NumDeck listens for keypad keys and can send key presses, which some antivirus tools treat with suspicion. <a href="#verify">Check the fingerprint</a> to be sure you have the published file, and please <a href="{{repo}}/issues">tell us</a> which antivirus it was.</p></details>
+      <p style="margin-top:28px">Something else? <a href="{{repo}}/issues">Report a problem</a> with your system version and keyboard. The Windows version is newer than the Mac one, so reports from Windows are especially useful. There's also a full list of <a href="{{repo}}/blob/main/docs/limitations.md">known limitations</a>.</p>
+    </div>
+  </div>
+</div>

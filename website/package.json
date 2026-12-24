@@ -1,0 +1,11 @@
+{
+  "name": "numdeck-website",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "node build.mjs && node preview.mjs",
+    "check": "node build.mjs && node check.mjs"
+  }
+}

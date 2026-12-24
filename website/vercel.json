@@ -1,0 +1,32 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "node build.mjs",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/download/windows", "destination": "https://github.com/Brijesh-09/Numdeck/releases/latest/download/NumDeck-Setup.exe", "permanent": false },
+    { "source": "/download/windows-portable", "destination": "https://github.com/Brijesh-09/Numdeck/releases/latest/download/NumDeck.exe", "permanent": false },
+    { "source": "/download/mac", "destination": "https://github.com/Brijesh-09/Numdeck/releases/latest/download/NumDeck-macOS.zip", "permanent": false },
+    { "source": "/download", "destination": "/#download", "permanent": false },
+    { "source": "/github", "destination": "https://github.com/Brijesh-09/Numdeck", "permanent": false }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Content-Security-Policy", "value": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; manifest-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=()" }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    }
+  ]
+}
