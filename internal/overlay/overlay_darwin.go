@@ -7,9 +7,9 @@ import (
 	"sync"
 	"time"
 
-	"numdeck/internal/platform/macos"
-	"numdeck/internal/platform/win32"
-	"numdeck/internal/storage"
+	"ninedeck/internal/platform/macos"
+	"ninedeck/internal/platform/win32"
+	"ninedeck/internal/storage"
 )
 
 // Overlay drives two borderless non-activating NSPanels (the docked handle
@@ -26,7 +26,7 @@ type Overlay struct {
 	highlight int
 	hlOK      bool
 	glow      int  // handle glow: 0 none, 1 ran, 2 failed
-	winShown  bool // the NumDeck window is open (see SetWindowVisible)
+	winShown  bool // the NineDeck window is open (see SetWindowVisible)
 	hideTimer *time.Timer
 	hlTimer   *time.Timer
 	handlers  Handlers
@@ -261,7 +261,7 @@ func (o *Overlay) Highlight(key int, ok bool) {
 // only opens from its icon.
 func (o *Overlay) popsUp() bool { return !o.opts.Dock || o.opts.ClickThrough }
 
-// SetWindowVisible tells the overlay whether the NumDeck window is open, so
+// SetWindowVisible tells the overlay whether the NineDeck window is open, so
 // the icon can hide while it is (HideIconWithWindow).
 func (o *Overlay) SetWindowVisible(v bool) {
 	o.mu.Lock()

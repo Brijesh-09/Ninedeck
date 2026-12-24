@@ -8,7 +8,7 @@ import (
 
 	"golang.org/x/sys/windows"
 
-	"numdeck/internal/platform/win32"
+	"ninedeck/internal/platform/win32"
 )
 
 var (

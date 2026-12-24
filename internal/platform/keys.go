@@ -5,7 +5,7 @@ import (
 	"strings"
 )
 
-// Windows virtual-key codes used across NumDeck. They are plain constants so
+// Windows virtual-key codes used across NineDeck. They are plain constants so
 // the parsing and engine logic can be tested on any OS.
 const (
 	VKBack     = 0x08

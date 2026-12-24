@@ -6,8 +6,8 @@ import (
 	"log/slog"
 	"sync"
 
-	"numdeck/internal/platform/macos"
-	"numdeck/internal/platform/win32"
+	"ninedeck/internal/platform/macos"
+	"ninedeck/internal/platform/win32"
 )
 
 // Menu tags.
@@ -68,7 +68,7 @@ func (t *Tray) render() {
 		st = t.cb.State()
 	}
 	items := []macos.MenuItem{
-		{Tag: tagOpen, Title: "Open NumDeck", Enabled: true},
+		{Tag: tagOpen, Title: "Open NineDeck", Enabled: true},
 		{Tag: -1},
 		{Tag: tagToggle, Title: "Shortcut mode enabled", Checked: st.Enabled, Enabled: true},
 		{Tag: tagOverlay, Title: "Open or close the deck", Enabled: true},
@@ -82,7 +82,7 @@ func (t *Tray) render() {
 	}
 	items = append(items, macos.MenuItem{Tag: -1},
 		macos.MenuItem{Tag: tagSettings, Title: "Settings…", Enabled: true},
-		macos.MenuItem{Tag: tagQuit, Title: "Quit NumDeck", Enabled: true})
+		macos.MenuItem{Tag: tagQuit, Title: "Quit NineDeck", Enabled: true})
 	t.mu.Lock()
 	t.profiles = ids
 	active, tip := t.active, t.tooltip

@@ -15,7 +15,8 @@ import (
 
 const (
 	runKey    = `Software\Microsoft\Windows\CurrentVersion\Run`
-	valueName = "NumDeck"
+	valueName = "NineDeck"
+	oldName   = "NumDeck" // before 1.1
 )
 
 // Command returns the command line registered for startup.
@@ -60,4 +61,20 @@ func Enabled() bool {
 	}
 	want, _ := Command()
 	return strings.EqualFold(v, want)
+}
+
+// RemoveOld removes the entry made under the app's old name.
+func RemoveOld() error {
+	k, err := registry.OpenKey(registry.CURRENT_USER, runKey, registry.SET_VALUE)
+	if errors.Is(err, registry.ErrNotExist) {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	defer k.Close()
+	if err := k.DeleteValue(oldName); err != nil && !errors.Is(err, registry.ErrNotExist) {
+		return err
+	}
+	return nil
 }

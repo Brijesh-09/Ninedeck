@@ -32,7 +32,7 @@ Unicode true
 ####
 ## Include the wails tools
 ####
-# NumDeck installs per user: no admin rights, matching the app (it never elevates).
+# NineDeck installs per user: no admin rights, matching the app (it never elevates).
 !define REQUEST_EXECUTION_LEVEL "user"
 !define WAILS_INSTALL_SCOPE "user"
 
@@ -53,6 +53,7 @@ VIAddVersionKey "ProductName"     "${INFO_PRODUCTNAME}"
 ManifestDPIAware true
 
 !include "MUI.nsh"
+!include "FileFunc.nsh"
 
 !define MUI_ICON "..\icon.ico"
 !define MUI_UNICON "..\icon.ico"
@@ -87,10 +88,27 @@ OutFile "..\..\bin\${INFO_PROJECTNAME}-${ARCH}-installer.exe" # Name of the inst
 !endif # Default installing folder ($PROGRAMFILES is Program Files folder).
 ShowInstDetails show # This will always show the installation details.
 
-!macro stopNumDeck
+!macro stopNineDeck
     nsExec::Exec 'taskkill /F /IM "${PRODUCT_EXECUTABLE}"'
     Pop $0 # non-zero just means it wasn't running
     Sleep 500
+!macroend
+
+# NineDeck was called NumDeck before 1.1. Remove that app, or both would take over
+# the keypad. Its own uninstaller does the work; settings in %LOCALAPPDATA%\NumDeck
+# stay, and NineDeck copies them the first time it starts.
+!macro removeNumDeck
+    ReadRegStr $1 HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\NumDeckNumDeck" "UninstallString"
+    ${If} $1 != ""
+        StrCpy $2 $1 -1 1 # without the quotes
+        ${GetParent} "$2" $3
+        ${If} ${FileExists} "$2"
+            DetailPrint "Removing NumDeck, the old name of this app"
+            ExecWait '"$2" /S _?=$3' # _? makes it finish before we go on
+            Delete "$2"
+            RMDir "$3" # only if empty
+        ${EndIf}
+    ${EndIf}
 !macroend
 
 Function .onInit
@@ -102,9 +120,10 @@ Section
 
     !insertmacro wails.webview2runtime
 
-    # NumDeck keeps running in the tray when its window is closed, and Windows
+    # NineDeck keeps running in the tray when its window is closed, and Windows
     # can't replace a running .exe, so stop it before an upgrade.
-    !insertmacro stopNumDeck
+    !insertmacro stopNineDeck
+    !insertmacro removeNumDeck
 
     SetOutPath $INSTDIR
 
@@ -122,13 +141,13 @@ SectionEnd
 Section "uninstall"
     !insertmacro wails.setShellContext
 
-    !insertmacro stopNumDeck
+    !insertmacro stopNineDeck
 
     RMDir /r "$AppData\${PRODUCT_EXECUTABLE}" # Remove the WebView2 DataPath
 
     # Remove "Launch on Windows startup" (written by internal/startup). User data in
-    # %LOCALAPPDATA%\NumDeck (profiles, logs) is kept so a reinstall keeps profiles.
-    DeleteRegValue HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "NumDeck"
+    # %LOCALAPPDATA%\NineDeck (profiles, logs) is kept so a reinstall keeps profiles.
+    DeleteRegValue HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "NineDeck"
 
     RMDir /r $INSTDIR
 

@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"numdeck/internal/platform"
+	"ninedeck/internal/platform"
 )
 
 func numpad(key int, down bool) RawEvent {
@@ -55,7 +55,7 @@ func TestKeypadKeyIdentification(t *testing.T) {
 	if KeypadKey(RawEvent{VK: platform.VKEnd, Scan: 0x4F, Down: true}) != 1 {
 		t.Fatal("keypad End (numlock off) not identified")
 	}
-	// Keypad 0 is not a NumDeck key.
+	// Keypad 0 is not a NineDeck key.
 	if KeypadKey(RawEvent{VK: platform.VKNumpad0, Scan: 0x52, Down: true}) != 0 {
 		t.Fatal("keypad 0 identified")
 	}

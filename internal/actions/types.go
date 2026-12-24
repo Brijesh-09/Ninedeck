@@ -1,4 +1,4 @@
-// Package actions defines NumDeck's extensible action system: action types
+// Package actions defines NineDeck's extensible action system: action types
 // (metadata, schema, validation, execution) registered in a Registry, and
 // presets that pre-configure those types.
 package actions
@@ -10,7 +10,7 @@ import (
 	"strconv"
 	"strings"
 
-	"numdeck/internal/platform"
+	"ninedeck/internal/platform"
 )
 
 // Categories shown in the action library.
@@ -82,7 +82,7 @@ type Status string
 const (
 	// StatusCompleted: the action finished and its effect is known.
 	StatusCompleted Status = "completed"
-	// StatusLaunched: a process/URL was started successfully, but NumDeck
+	// StatusLaunched: a process/URL was started successfully, but NineDeck
 	// cannot verify what happened afterwards.
 	StatusLaunched  Status = "launched"
 	StatusFailed    Status = "failed"

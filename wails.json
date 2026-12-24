@@ -1,20 +1,20 @@
 {
   "$schema": "https://wails.io/schemas/config.v2.json",
-  "name": "NumDeck",
-  "outputfilename": "NumDeck",
+  "name": "NineDeck",
+  "outputfilename": "NineDeck",
   "frontend:install": "npm install",
   "frontend:build": "npm run build",
   "frontend:dev:watcher": "npm run dev",
   "frontend:dev:serverUrl": "auto",
   "wailsjsdir": "./frontend/src",
   "author": {
-    "name": "NumDeck"
+    "name": "NineDeck"
   },
   "info": {
-    "companyName": "NumDeck",
-    "productName": "NumDeck",
-    "productVersion": "1.0.0",
-    "copyright": "Copyright © 2026 NumDeck. MIT License.",
+    "companyName": "NineDeck",
+    "productName": "NineDeck",
+    "productVersion": "1.1.0",
+    "copyright": "Copyright © 2026 NineDeck. MIT License.",
     "comments": "Turn your numeric keypad into a productivity command center."
   }
 }

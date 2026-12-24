@@ -6,7 +6,7 @@ import (
 	"errors"
 	"log/slog"
 
-	"numdeck/internal/platform/win32"
+	"ninedeck/internal/platform/win32"
 )
 
 // Tray is a no-op off Windows.

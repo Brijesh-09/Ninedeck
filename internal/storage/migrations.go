@@ -27,7 +27,7 @@ func Migrate(data []byte) ([]byte, bool, error) {
 		v = int(raw)
 	}
 	if v > SchemaVersion {
-		return nil, false, fmt.Errorf("config schema %d is newer than this NumDeck (%d)", v, SchemaVersion)
+		return nil, false, fmt.Errorf("config schema %d is newer than this NineDeck (%d)", v, SchemaVersion)
 	}
 	if v < 1 {
 		return nil, false, fmt.Errorf("invalid schema version %d", v)
@@ -93,7 +93,7 @@ func migrateV2toV3(doc map[string]any) error {
 
 // migrateV3toV4 makes the deck a click-through display at 50% opacity
 // (unless the opacity was changed from the old 94% default) and shows the
-// docked icon only while the NumDeck window is closed.
+// docked icon only while the NineDeck window is closed.
 func migrateV3toV4(doc map[string]any) error {
 	settings, _ := doc["settings"].(map[string]any)
 	if settings == nil {

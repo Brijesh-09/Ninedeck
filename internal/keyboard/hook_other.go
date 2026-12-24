@@ -6,7 +6,7 @@ import (
 	"errors"
 	"log/slog"
 
-	"numdeck/internal/platform/win32"
+	"ninedeck/internal/platform/win32"
 )
 
 // ErrUnsupported is returned off Windows.

@@ -82,7 +82,7 @@ export function Onboarding() {
             </div>
             <h1 className="font-display text-2xl font-semibold tracking-tight">Your keypad, now a command deck</h1>
             <p className="mt-2 text-[14px] text-muted-foreground">
-              NumDeck turns keypad keys 1–9 into shortcuts: apps, websites, {w.system} controls, media keys, AI tools and
+              NineDeck turns keypad keys 1–9 into shortcuts: apps, websites, {w.system} controls, media keys, AI tools and
               multi-step workflows. No extra hardware, no account, and everything stays on this {mac ? "Mac" : "PC"}.
             </p>
           </div>
@@ -110,8 +110,8 @@ export function Onboarding() {
             ) : (
               <div className="mt-4 rounded-xl border border-border bg-card p-3 text-[12px] text-muted-foreground">
                 {mac
-                  ? "NumDeck listens to a numeric keypad, like the one on Apple's full-size Magic Keyboard or any USB keypad."
-                  : "NumDeck listens to the physical keypad. Laptops often have one built into the letter keys (Fn or NumLk); USB keypads cost very little."} You can also trigger keys with a modifier plus the number row:
+                  ? "NineDeck listens to a numeric keypad, like the one on Apple's full-size Magic Keyboard or any USB keypad."
+                  : "NineDeck listens to the physical keypad. Laptops often have one built into the letter keys (Fn or NumLk); USB keypads cost very little."} You can also trigger keys with a modifier plus the number row:
                 <Button size="sm" variant="secondary" className="mt-2" onClick={async () => {
                   const s = structuredClone(config.settings);
                   s.keyboard.altTrigger = "Ctrl+Alt";
@@ -129,7 +129,7 @@ export function Onboarding() {
             <h1 className="font-display text-xl font-semibold">{mac ? "The Clear key is your on/off switch" : "Num Lock is your on/off switch"}</h1>
             {mac && (
               <p className="mt-1 text-[13px] text-muted-foreground">
-                Macs have no Num Lock light, so NumDeck uses the keypad’s Clear key (labelled Num Lock on PC keypads) to pause and resume.
+                Macs have no Num Lock light, so NineDeck uses the keypad’s Clear key (labelled Num Lock on PC keypads) to pause and resume.
               </p>
             )}
             <div className="mt-4 grid grid-cols-2 gap-3">
@@ -145,7 +145,7 @@ export function Onboarding() {
               </div>
             </div>
             <p className="mt-4 text-[12px] text-muted-foreground">
-              Right now {mac ? "NumDeck is" : "Num Lock is"} <b className="text-foreground">{state.numLock ? "on" : mac ? "paused" : "off"}</b>. Unassigned keys, 0, and
+              Right now {mac ? "NineDeck is" : "Num Lock is"} <b className="text-foreground">{state.numLock ? "on" : mac ? "paused" : "off"}</b>. Unassigned keys, 0, and
               {mac ? " ⌃/⌥/⇧/⌘+keypad" : " Ctrl/Alt/Shift+keypad"} always behave normally. Emergency off: <span className="font-mono">{displayChord(config.settings.keyboard.emergencyHotkey, os)}</span>.
             </p>
             {mac && (
@@ -156,8 +156,8 @@ export function Onboarding() {
                     {state.needsPermission ? "Allow Accessibility access" : "Accessibility access granted"}
                   </p>
                   {state.needsPermission
-                    ? "macOS only lets NumDeck read the keypad after you switch it on in System Settings › Privacy & Security › Accessibility (called “Device Control and Data Access” on newer macOS). NumDeck notices the change within a few seconds."
-                    : "NumDeck can read the keypad."}
+                    ? "macOS only lets NineDeck read the keypad after you switch it on in System Settings › Privacy & Security › Accessibility (called “Device Control and Data Access” on newer macOS). NineDeck notices the change within a few seconds."
+                    : "NineDeck can read the keypad."}
                   {state.needsPermission && (
                     <Button size="sm" variant="secondary" className="mt-2" onClick={() => call(api.requestAccessibility())}>Open System Settings</Button>
                   )}
@@ -193,7 +193,7 @@ export function Onboarding() {
           <div>
             <h1 className="font-display text-xl font-semibold">Try your first shortcut</h1>
             <p className="mt-1 text-[13px] text-muted-foreground">
-              {firstKey ? <>{mac ? "With NumDeck on, press" : "Turn Num Lock on and press"} keypad <b className="text-foreground">{firstKey}</b>, or test it here.</> : "This profile has no keys yet."}
+              {firstKey ? <>{mac ? "With NineDeck on, press" : "Turn Num Lock on and press"} keypad <b className="text-foreground">{firstKey}</b>, or test it here.</> : "This profile has no keys yet."}
             </p>
             {firstKey && (
               <div className="mt-5 flex items-center gap-4 rounded-2xl border border-border bg-card p-4">
@@ -215,15 +215,15 @@ export function Onboarding() {
         {step === 5 && (
           <div>
             <h1 className="font-display text-xl font-semibold">{mac ? "Open at login?" : "Start with Windows?"}</h1>
-            <p className="mt-1 text-[13px] text-muted-foreground">NumDeck runs quietly in the {w.tray} so your keys always work.</p>
+            <p className="mt-1 text-[13px] text-muted-foreground">NineDeck runs quietly in the {w.tray} so your keys always work.</p>
             <div className="mt-5 flex items-center justify-between rounded-2xl border border-border bg-card p-4">
-              <label htmlFor="ob-startup" className="text-[13px] font-medium">{mac ? "Open NumDeck when I log in" : "Launch NumDeck when I sign in"}</label>
+              <label htmlFor="ob-startup" className="text-[13px] font-medium">{mac ? "Open NineDeck when I log in" : "Launch NineDeck when I sign in"}</label>
               <Switch id="ob-startup" checked={startup} disabled={!native} onCheckedChange={setStartup} />
             </div>
             <p className="mt-3 text-[12px] text-muted-foreground">
               {mac
-                ? "Closing the window keeps NumDeck in the menu bar. Click the grid icon in the menu bar to switch profiles or quit."
-                : "Closing the window keeps NumDeck in the tray. Right-click the tray icon to switch profiles or quit."}
+                ? "Closing the window keeps NineDeck in the menu bar. Click the grid icon in the menu bar to switch profiles or quit."
+                : "Closing the window keeps NineDeck in the tray. Right-click the tray icon to switch profiles or quit."}
             </p>
           </div>
         )}

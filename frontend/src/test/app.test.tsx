@@ -173,7 +173,7 @@ describe("pages", () => {
     await userEvent.click(screen.getByRole("button", { name: "Settings" }));
     const ct = await screen.findByRole("switch", { name: "Click through the deck" });
     expect(ct).toBeChecked();
-    expect(screen.getByRole("switch", { name: "Show the icon only while NumDeck is closed" })).toBeChecked();
+    expect(screen.getByRole("switch", { name: "Show the icon only while NineDeck is closed" })).toBeChecked();
     await userEvent.click(ct);
     await waitFor(() => expect(api.updateSettings).toHaveBeenLastCalledWith(
       expect.objectContaining({ overlay: expect.objectContaining({ clickThrough: false, hideIconWithWindow: true }) })));

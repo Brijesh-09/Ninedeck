@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"numdeck/internal/actions"
-	"numdeck/internal/storage"
+	"ninedeck/internal/actions"
+	"ninedeck/internal/storage"
 )
 
 // fakeRunner records order and returns scripted results; "sleep" steps block

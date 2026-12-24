@@ -2,7 +2,7 @@
 
 package keyboard
 
-import "numdeck/internal/platform/win32"
+import "ninedeck/internal/platform/win32"
 
 // Hotkeys is a stub off Windows.
 type Hotkeys struct{}

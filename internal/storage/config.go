@@ -1,4 +1,4 @@
-// Package storage defines NumDeck's persisted configuration model and the
+// Package storage defines NineDeck's persisted configuration model and the
 // repository that loads, validates, migrates and atomically saves it.
 package storage
 
@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"strconv"
 
-	"numdeck/internal/platform"
+	"ninedeck/internal/platform"
 )
 
 // SchemaVersion is the current on-disk configuration schema version.
@@ -77,7 +77,7 @@ type OverlaySettings struct {
 	// Monitor: 0 = primary, -1 = monitor under the mouse cursor, n = nth monitor.
 	Monitor    int  `json:"monitor"`
 	Persistent bool `json:"persistent"`
-	// Dock shows a small NumDeck handle on a screen edge; clicking it opens
+	// Dock shows a small NineDeck handle on a screen edge; clicking it opens
 	// the deck next to it. DockEdge is left, right, top or bottom;
 	// DockOffset is the handle's position along that edge (0 = start,
 	// 1 = end); DockMonitor works like Monitor but -1 means the primary.
@@ -91,7 +91,7 @@ type OverlaySettings struct {
 	// for the keypad. Off, its keys, close button and resize grip are
 	// clickable (docked mode only).
 	ClickThrough bool `json:"clickThrough"`
-	// HideIconWithWindow shows the docked icon only while the NumDeck
+	// HideIconWithWindow shows the docked icon only while the NineDeck
 	// window is closed or minimised.
 	HideIconWithWindow bool `json:"hideIconWithWindow"`
 }

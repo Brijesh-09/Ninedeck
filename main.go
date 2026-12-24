@@ -14,28 +14,31 @@ import (
 	"github.com/wailsapp/wails/v2/pkg/options/mac"
 	"github.com/wailsapp/wails/v2/pkg/options/windows"
 
-	"numdeck/internal/appinfo"
-	"numdeck/internal/logging"
+	"ninedeck/internal/appinfo"
+	"ninedeck/internal/logging"
+	"ninedeck/internal/startup"
+	"ninedeck/internal/storage"
 )
 
 //go:embed all:frontend/dist
 var assets embed.FS
 
-func dataDirectory() string {
-	// Development and testing can point NumDeck at a scratch directory.
-	if d := os.Getenv("NUMDECK_DATA_DIR"); d != "" {
-		return d
+// dataDirectory returns the settings folder, and the one used under the app's old name.
+func dataDirectory() (dir, old string) {
+	// Development and testing can point NineDeck at a scratch directory.
+	if d := os.Getenv("NINEDECK_DATA_DIR"); d != "" {
+		return d, ""
 	}
 	if goruntime.GOOS == "windows" {
 		if d := os.Getenv("LOCALAPPDATA"); d != "" {
-			return filepath.Join(d, appinfo.Name)
+			return filepath.Join(d, appinfo.Name), filepath.Join(d, appinfo.OldName)
 		}
 	}
 	d, err := os.UserConfigDir()
 	if err != nil {
 		d = os.TempDir()
 	}
-	return filepath.Join(d, appinfo.Name)
+	return filepath.Join(d, appinfo.Name), filepath.Join(d, appinfo.OldName)
 }
 
 func main() {
@@ -43,15 +46,29 @@ func main() {
 	debug := flag.Bool("debug", false, "verbose logging")
 	flag.Parse()
 
-	dataDir := dataDirectory()
+	dataDir, oldDir := dataDirectory()
 	log, logPath, closer := logging.Setup(filepath.Join(dataDir, "logs"), *debug)
 	defer closer.Close()
 	log.Info("starting", "version", appinfo.Version, "os", goruntime.GOOS, "arch", goruntime.GOARCH)
 
+	if oldDir != "" {
+		adopted, err := storage.Adopt(oldDir, dataDir)
+		if err != nil {
+			log.Error("carrying over old settings", "err", err)
+		}
+		if adopted {
+			log.Info("carried over settings", "from", appinfo.OldName)
+			// The setting itself came along, so NineDeck adds its own entry.
+			if err := startup.RemoveOld(); err != nil {
+				log.Warn("removing the old startup entry", "err", err)
+			}
+		}
+	}
+
 	app, err := NewApp(dataDir, log, logPath)
 	if err != nil {
 		log.Error("init failed", "err", err)
-		fmt.Fprintln(os.Stderr, "NumDeck could not start:", err)
+		fmt.Fprintln(os.Stderr, "NineDeck could not start:", err)
 		os.Exit(1)
 	}
 	cfg := app.cur.Load()
@@ -65,8 +82,8 @@ func main() {
 		MinWidth:    980,
 		MinHeight:   660,
 		StartHidden: startHidden,
-		// macOS: the close button hides NumDeck (it keeps running in the menu
-		// bar); ⌘Q and "Quit NumDeck" quit. Windows handles close in OnBeforeClose.
+		// macOS: the close button hides NineDeck (it keeps running in the menu
+		// bar); ⌘Q and "Quit NineDeck" quit. Windows handles close in OnBeforeClose.
 		HideWindowOnClose: goruntime.GOOS == "darwin",
 		BackgroundColour:  &options.RGBA{R: 11, G: 11, B: 14, A: 255},
 		AssetServer:       &assetserver.Options{Assets: assets},
@@ -93,7 +110,7 @@ func main() {
 	})
 	if err != nil {
 		log.Error("wails", "err", err)
-		fmt.Fprintln(os.Stderr, "NumDeck error:", err)
+		fmt.Fprintln(os.Stderr, "NineDeck error:", err)
 		os.Exit(1)
 	}
 }

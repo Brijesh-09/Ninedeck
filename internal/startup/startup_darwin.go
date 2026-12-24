@@ -2,7 +2,7 @@
 
 // Package startup manages launch-on-login. On macOS it writes a per-user
 // LaunchAgent (~/Library/LaunchAgents), which needs no admin rights and runs
-// NumDeck with --minimized when the user logs in.
+// NineDeck with --minimized when the user logs in.
 package startup
 
 import (
@@ -14,9 +14,12 @@ import (
 	"strings"
 )
 
-const label = "app.numdeck.launcher"
+const (
+	label    = "app.ninedeck.launcher"
+	oldLabel = "app.numdeck.launcher" // before 1.1
+)
 
-func plistPath() (string, error) {
+func plistPath(label string) (string, error) {
 	home, err := os.UserHomeDir()
 	if err != nil {
 		return "", err
@@ -44,7 +47,7 @@ func escape(s string) string {
 
 // Set enables or disables launch at login.
 func Set(enabled bool) error {
-	path, err := plistPath()
+	path, err := plistPath(label)
 	if err != nil {
 		return err
 	}
@@ -59,7 +62,7 @@ func Set(enabled bool) error {
 		return err
 	}
 	if strings.Contains(exe, "/go-build") || strings.Contains(exe, "/T/") {
-		return errors.New("open at login needs the installed NumDeck.app, not a development build")
+		return errors.New("open at login needs the installed NineDeck.app, not a development build")
 	}
 	plist := `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -87,7 +90,7 @@ func Set(enabled bool) error {
 
 // Enabled reports whether the LaunchAgent exists and points at this build.
 func Enabled() bool {
-	path, err := plistPath()
+	path, err := plistPath(label)
 	if err != nil {
 		return false
 	}
@@ -97,4 +100,16 @@ func Enabled() bool {
 	}
 	exe, err := program()
 	return err == nil && bytes.Contains(data, []byte(escape(exe)))
+}
+
+// RemoveOld removes the entry made under the app's old name.
+func RemoveOld() error {
+	path, err := plistPath(oldLabel)
+	if err != nil {
+		return err
+	}
+	if err := os.Remove(path); err != nil && !errors.Is(err, os.ErrNotExist) {
+		return err
+	}
+	return nil
 }

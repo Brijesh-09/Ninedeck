@@ -1,6 +1,7 @@
 package profiles
 
 import (
+	"bytes"
 	"encoding/json"
 	"io"
 	"log/slog"
@@ -9,9 +10,9 @@ import (
 	"sync"
 	"testing"
 
-	"numdeck/internal/actions"
-	"numdeck/internal/platform"
-	"numdeck/internal/storage"
+	"ninedeck/internal/actions"
+	"ninedeck/internal/platform"
+	"ninedeck/internal/storage"
 )
 
 func newManager(t *testing.T) (*Manager, string) {
@@ -180,17 +181,33 @@ func TestExportImportMarksCommandsForReview(t *testing.T) {
 
 func TestImportRejectsGarbage(t *testing.T) {
 	m, _ := newManager(t)
-	for _, in := range []string{`{}`, `not json`, `{"format":"numdeck-profiles","schemaVersion":99,"profiles":[]}`,
-		`{"format":"numdeck-profiles","schemaVersion":2,"profiles":[{"name":"x","keys":{"12":{"steps":[{"type":"wait","config":{"ms":1}}]}}}]}`} {
+	for _, in := range []string{`{}`, `not json`, `{"format":"ninedeck-profiles","schemaVersion":99,"profiles":[]}`,
+		`{"format":"ninedeck-profiles","schemaVersion":2,"profiles":[{"name":"x","keys":{"12":{"steps":[{"type":"wait","config":{"ms":1}}]}}}]}`} {
 		if _, err := m.Import([]byte(in)); err == nil {
 			t.Fatalf("accepted %s", in)
 		}
 	}
 }
 
+// Files exported while the app was called NumDeck can still be imported.
+func TestImportOldNameExport(t *testing.T) {
+	m, _ := newManager(t)
+	data, err := m.Export(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	old := bytes.Replace(data, []byte(exportFormat), []byte(oldExportFormat), 1)
+	if bytes.Equal(old, data) {
+		t.Fatal("export has no format name")
+	}
+	if rep, err := m.Import(old); err != nil || len(rep.Imported) != len(Templates()) {
+		t.Fatalf("Import = %+v, %v", rep, err)
+	}
+}
+
 func TestImportV1Migrates(t *testing.T) {
 	m, _ := newManager(t)
-	v1 := map[string]any{"format": "numdeck-profiles", "schemaVersion": 1, "profiles": []any{
+	v1 := map[string]any{"format": "ninedeck-profiles", "schemaVersion": 1, "profiles": []any{
 		map[string]any{"name": "Old", "keys": map[string]any{"5": map[string]any{"name": "Wait", "action": map[string]any{"type": "wait", "config": map[string]any{"ms": 10}}}}},
 	}}
 	data, _ := json.Marshal(v1)

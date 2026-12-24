@@ -1,8 +1,8 @@
 package actions
 
 import (
-	"numdeck/internal/platform"
-	"numdeck/internal/storage"
+	"ninedeck/internal/platform"
+	"ninedeck/internal/storage"
 )
 
 // Preset is a ready-made configuration of one or more generic action types.

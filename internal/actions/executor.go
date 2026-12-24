@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"time"
 
-	"numdeck/internal/storage"
+	"ninedeck/internal/storage"
 )
 
 // Executor runs configured action instances.

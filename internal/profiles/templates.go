@@ -3,9 +3,9 @@ package profiles
 import (
 	"fmt"
 
-	"numdeck/internal/actions"
-	"numdeck/internal/platform"
-	"numdeck/internal/storage"
+	"ninedeck/internal/actions"
+	"ninedeck/internal/platform"
+	"ninedeck/internal/storage"
 )
 
 // Template is a default profile layout built from presets.

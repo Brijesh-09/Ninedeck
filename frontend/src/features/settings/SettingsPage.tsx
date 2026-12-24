@@ -102,15 +102,15 @@ export function SettingsPage() {
 
         <Section id="general" title="General">
           <Row label={w.startup} hint={mac
-            ? "Starts NumDeck in the menu bar when you log in (a LaunchAgent in your user Library). Works once NumDeck runs from a fixed place such as Applications."
-            : "Starts NumDeck in the tray when you sign in. Per-user, no admin rights needed."} htmlFor="s-startup">
+            ? "Starts NineDeck in the menu bar when you log in (a LaunchAgent in your user Library). Works once NineDeck runs from a fixed place such as Applications."
+            : "Starts NineDeck in the tray when you sign in. Per-user, no admin rights needed."} htmlFor="s-startup">
             <Switch id="s-startup" checked={s.launchOnStartup} disabled={!native} onCheckedChange={(v) => save((x) => ({ ...x, launchOnStartup: v }))} />
           </Row>
           <Row label="Start minimized" hint={`Open in the ${w.tray} instead of showing this window.`} htmlFor="s-min">
             <Switch id="s-min" checked={s.startMinimized} onCheckedChange={(v) => save((x) => ({ ...x, startMinimized: v }))} />
           </Row>
           {!mac && (
-            <Row label="Minimize to system tray" hint="Minimizing hides the window to the tray. Closing the window always keeps NumDeck running; quit from the tray." htmlFor="s-tray">
+            <Row label="Minimize to system tray" hint="Minimizing hides the window to the tray. Closing the window always keeps NineDeck running; quit from the tray." htmlFor="s-tray">
               <Switch id="s-tray" checked={s.minimizeToTray} onCheckedChange={(v) => save((x) => ({ ...x, minimizeToTray: v }))} />
             </Row>
           )}
@@ -122,7 +122,7 @@ export function SettingsPage() {
 
         <Section id="keyboard" title="Keyboard">
           <Row label="Activation" hint={mac
-            ? "Macs have no Num Lock, so the keypad's Clear key (Num Lock on PC keyboards) pauses and resumes NumDeck. Toggle mode: shortcut mode alone decides."
+            ? "Macs have no Num Lock, so the keypad's Clear key (Num Lock on PC keyboards) pauses and resumes NineDeck. Toggle mode: shortcut mode alone decides."
             : "Num Lock mode: keypad runs actions while Num Lock is on. Toggle mode: shortcut mode alone decides, whatever Num Lock is."}>
             <Select ariaLabel="Activation mode" value={k.activationMode} onValueChange={(v) => kb({ activationMode: v as "numlock" | "hotkey" })}
               options={[{ value: "numlock", label: mac ? "Clear key toggles" : "Num Lock on" }, { value: "hotkey", label: "Toggle shortcut" }]} />
@@ -157,7 +157,7 @@ export function SettingsPage() {
           <Row label="Show overlay" hint="A grid of your keys that floats above other windows. It never takes focus." htmlFor="o-en">
             <Switch id="o-en" checked={s.overlay.enabled} onCheckedChange={(v) => ov({ enabled: v })} />
           </Row>
-          <Row label="Dock to screen edge" hint="The NumDeck icon sits on the edge of the screen. Click it to open the deck beside it; drag it to move it to any edge." htmlFor="o-dock">
+          <Row label="Dock to screen edge" hint="The NineDeck icon sits on the edge of the screen. Click it to open the deck beside it; drag it to move it to any edge." htmlFor="o-dock">
             <Switch id="o-dock" checked={s.overlay.dock} disabled={!s.overlay.enabled} onCheckedChange={(v) => ov({ dock: v })} />
           </Row>
           {s.overlay.dock ? (
@@ -193,7 +193,7 @@ export function SettingsPage() {
               <Row label="Click through the deck" hint="The deck is a display for the keypad: the mouse passes through it. Turn off to click its keys, close it with × and resize it from the corner." htmlFor="o-ct">
                 <Switch id="o-ct" checked={s.overlay.clickThrough} disabled={!s.overlay.enabled} onCheckedChange={(v) => ov({ clickThrough: v })} />
               </Row>
-              <Row label="Show the icon only while NumDeck is closed" hint="Hides the edge icon while the NumDeck window is open." htmlFor="o-hide">
+              <Row label="Show the icon only while NineDeck is closed" hint="Hides the edge icon while the NineDeck window is open." htmlFor="o-hide">
                 <Switch id="o-hide" checked={s.overlay.hideIconWithWindow} disabled={!s.overlay.enabled} onCheckedChange={(v) => ov({ hideIconWithWindow: v })} />
               </Row>
             </>
@@ -210,7 +210,7 @@ export function SettingsPage() {
           <SliderRow label={(v) => `Display time: ${(v / 1000).toFixed(1)} s`} hint="How long the deck stays when it opens by itself."
             min={500} max={10000} step={250} value={s.overlay.durationMs} disabled={!s.overlay.enabled || s.overlay.persistent}
             ariaLabel="Display time" onCommit={(v) => ov({ durationMs: v })} />
-          <SliderRow label={(v) => `Opacity: ${v}%`} hint="Applies to the deck and the NumDeck icon."
+          <SliderRow label={(v) => `Opacity: ${v}%`} hint="Applies to the deck and the NineDeck icon."
             min={30} max={100} step={1} value={Math.round(s.overlay.opacity * 100)} disabled={!s.overlay.enabled}
             ariaLabel="Opacity" onCommit={(v) => ov({ opacity: v / 100 })} />
           <div className="px-4 py-3">
@@ -242,7 +242,7 @@ export function SettingsPage() {
 
         <Section id="about" title="About">
           <div className="grid gap-1.5 px-4 py-4 text-[13px]">
-            <p><span className="font-semibold">NumDeck {state.version}</span> · {diag?.license ?? "MIT License"}</p>
+            <p><span className="font-semibold">NineDeck {state.version}</span> · {diag?.license ?? "MIT License"}</p>
             <p className="text-muted-foreground">{diag?.supportedOs}</p>
           </div>
           {diag && (
@@ -272,7 +272,7 @@ export function SettingsPage() {
               await navigator.clipboard.writeText(JSON.stringify(d, null, 2));
               toast.success("Diagnostics copied");
             }}>Copy diagnostics</Button>
-            <Button variant="ghost" size="sm" onClick={() => api.quit()}>Quit NumDeck</Button>
+            <Button variant="ghost" size="sm" onClick={() => api.quit()}>Quit NineDeck</Button>
           </div>
         </Section>
       </div>

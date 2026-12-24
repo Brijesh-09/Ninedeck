@@ -5,8 +5,8 @@ package overlay
 import (
 	"log/slog"
 
-	"numdeck/internal/platform/win32"
-	"numdeck/internal/storage"
+	"ninedeck/internal/platform/win32"
+	"ninedeck/internal/storage"
 )
 
 // Overlay is a no-op off Windows and macOS.

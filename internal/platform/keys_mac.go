@@ -6,7 +6,7 @@ import "strings"
 // virtual-key codes on every OS; these tables translate them for Quartz
 // events and Carbon hotkeys. Plain Go so the mapping is testable anywhere.
 
-// Mac key codes NumDeck refers to directly.
+// Mac key codes NineDeck refers to directly.
 const (
 	MacKeypadClear = 0x47 // Clear on Apple keypads; Num Lock on PC keyboards
 	MacCommand     = 0x37

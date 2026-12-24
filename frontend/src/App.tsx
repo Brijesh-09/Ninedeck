@@ -44,7 +44,7 @@ export default function App() {
   }, []);
 
   if (!ready || !state) {
-    return <div className="flex h-full items-center justify-center text-[13px] text-muted-foreground">Starting NumDeck…</div>;
+    return <div className="flex h-full items-center justify-center text-[13px] text-muted-foreground">Starting NineDeck…</div>;
   }
 
   const dark = document.documentElement.classList.contains("dark");
@@ -61,7 +61,7 @@ export default function App() {
           {state.needsPermission && (
             <Banner tone="warning">
               <span>
-                Allow NumDeck under <b>System Settings → Privacy &amp; Security → Accessibility</b> (called “Device Control and Data Access” on newer macOS) so the keypad and keyboard actions work.
+                Allow NineDeck under <b>System Settings → Privacy &amp; Security → Accessibility</b> (called “Device Control and Data Access” on newer macOS) so the keypad and keyboard actions work.
                 Hotkeys, the menu bar and opening apps already work.
               </span>
               <button className="ml-3 shrink-0 rounded-md bg-foreground/10 px-2 py-0.5 font-medium hover:bg-foreground/15" onClick={() => api.requestAccessibility()}>

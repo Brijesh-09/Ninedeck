@@ -1,4 +1,4 @@
-// Package keyboard implements NumDeck's global numeric keypad interception.
+// Package keyboard implements NineDeck's global numeric keypad interception.
 //
 // The Engine holds all decision logic and is OS-independent so it can be unit
 // tested. hook_windows.go feeds it events from a WH_KEYBOARD_LL hook running on
@@ -9,7 +9,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"numdeck/internal/platform"
+	"ninedeck/internal/platform"
 )
 
 // KBDLLHOOKSTRUCT flags.
@@ -19,7 +19,7 @@ const (
 	FlagUp       = 0x80
 )
 
-// InjectedMarker is placed in dwExtraInfo of every input NumDeck synthesizes
+// InjectedMarker is placed in dwExtraInfo of every input NineDeck synthesizes
 // with SendInput, so the hook can recognise and ignore its own events.
 const InjectedMarker uintptr = 0x4E554D44 // "NUMD"
 
@@ -111,7 +111,7 @@ type Engine struct {
 
 	// keypadSetsNumLock: a keypad digit's virtual key reveals the real Num
 	// Lock state (Windows). Off on macOS, where the keypad always sends
-	// digits and NumDeck keeps its own Num Lock state toggled by Clear.
+	// digits and NineDeck keeps its own Num Lock state toggled by Clear.
 	keypadSetsNumLock bool
 }
 
@@ -122,7 +122,7 @@ func NewEngine(sig *Signals) *Engine {
 	return e
 }
 
-// UseSoftNumLock makes Num Lock purely NumDeck's own state, toggled by Num
+// UseSoftNumLock makes Num Lock purely NineDeck's own state, toggled by Num
 // Lock (Clear) presses and never inferred from keypad keys. Call before the
 // hook starts.
 func (e *Engine) UseSoftNumLock() { e.keypadSetsNumLock = false }

@@ -10,8 +10,8 @@ import (
 	"sync"
 	"testing"
 
-	"numdeck/internal/platform"
-	"numdeck/internal/storage"
+	"ninedeck/internal/platform"
+	"ninedeck/internal/storage"
 )
 
 // recPlatform records calls instead of touching the OS.
@@ -295,8 +295,8 @@ func TestMacCommandRuns(t *testing.T) {
 		t.Skip("not a Mac")
 	}
 	x := newExec(&recPlatform{os: platform.MacOS})
-	r := run(x, TypeRunCommand, map[string]any{"shell": "zsh", "command": "echo numdeck-$((6*7))", "wait": true, "timeoutSec": 10.0})
-	if r.Status != StatusCompleted || r.Output != "numdeck-42" {
+	r := run(x, TypeRunCommand, map[string]any{"shell": "zsh", "command": "echo ninedeck-$((6*7))", "wait": true, "timeoutSec": 10.0})
+	if r.Status != StatusCompleted || r.Output != "ninedeck-42" {
 		t.Fatalf("%+v", r)
 	}
 }

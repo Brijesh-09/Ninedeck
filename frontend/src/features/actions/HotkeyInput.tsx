@@ -24,7 +24,7 @@ const CODE_NAMES: Record<string, string> = {
   AudioVolumeUp: "VolumeUp", AudioVolumeDown: "VolumeDown", AudioVolumeMute: "VolumeMute", ContextMenu: "Apps",
 };
 
-/** Converts a keyboard event into NumDeck's chord syntax, or null for a lone modifier. */
+/** Converts a keyboard event into NineDeck's chord syntax, or null for a lone modifier. */
 export function chordFromEvent(e: Pick<KeyboardEvent, "code" | "ctrlKey" | "altKey" | "shiftKey" | "metaKey">): string | null {
   let key: string | undefined;
   if (/^Key[A-Z]$/.test(e.code)) key = e.code.slice(3);

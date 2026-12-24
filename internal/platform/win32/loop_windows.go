@@ -22,7 +22,7 @@ var (
 	procs   = map[uintptr]WndProc{}
 	pending WndProc // proc for the window currently being created (loop thread only)
 
-	// One callback for every NumDeck window. syscall.NewCallback slots are
+	// One callback for every NineDeck window. syscall.NewCallback slots are
 	// never freed, so it is created exactly once.
 	globalWndProc = syscall.NewCallback(func(hwnd uintptr, msg uint32, wp, lp uintptr) uintptr {
 		procsMu.RLock()
@@ -132,7 +132,7 @@ func (l *Loop) run(ready chan<- error) {
 	defer close(l.done)
 
 	l.tid = windows.GetCurrentThreadId()
-	hwnd, err := CreateWindow("NumDeckHost", "NumDeck Host", 0, WS_OVERLAPPED, 0, 0, 0, 0, l.hostProc)
+	hwnd, err := CreateWindow("NineDeckHost", "NineDeck Host", 0, WS_OVERLAPPED, 0, 0, 0, 0, l.hostProc)
 	if err != nil {
 		ready <- err
 		return

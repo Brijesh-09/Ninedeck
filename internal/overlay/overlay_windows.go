@@ -12,8 +12,8 @@ import (
 
 	"golang.org/x/sys/windows"
 
-	"numdeck/internal/platform/win32"
-	"numdeck/internal/storage"
+	"ninedeck/internal/platform/win32"
+	"ninedeck/internal/storage"
 )
 
 // Overlay owns two native windows on the loop thread: the docked handle and
@@ -54,7 +54,7 @@ type Overlay struct {
 	hDragging     bool
 	hStart        win32.POINT
 	hFrom         Rect
-	winShown      bool // the NumDeck window is open (see SetWindowVisible)
+	winShown      bool // the NineDeck window is open (see SetWindowVisible)
 	iconInHeader  bool // the icon sits in the open deck's header
 }
 
@@ -158,7 +158,7 @@ func (o *Overlay) Highlight(key int, ok bool) {
 // only opens from its icon.
 func (o *Overlay) popsUp() bool { return !o.opts.Dock || o.opts.ClickThrough }
 
-// SetWindowVisible tells the overlay whether the NumDeck window is open, so
+// SetWindowVisible tells the overlay whether the NineDeck window is open, so
 // the icon can hide while it is (HideIconWithWindow).
 func (o *Overlay) SetWindowVisible(v bool) {
 	_ = o.loop.Post(func() {
@@ -237,7 +237,7 @@ func (o *Overlay) window(h *uintptr, class string, ex uint32) bool {
 	if *h != 0 {
 		return true
 	}
-	hwnd, err := win32.CreateWindow(class, "NumDeck", ex, win32.WS_POPUP, 0, 0, 10, 10, o.proc)
+	hwnd, err := win32.CreateWindow(class, "NineDeck", ex, win32.WS_POPUP, 0, 0, 10, 10, o.proc)
 	if err != nil {
 		o.log.Error("overlay window", "class", class, "err", err)
 		return false
@@ -278,7 +278,7 @@ func (o *Overlay) render() {
 	iconShown := dock && (deckShown || !(o.opts.HideIconWithWindow && o.winShown))
 
 	// Handle.
-	if iconShown && o.window(&o.handle, "NumDeckHandle", win32.WS_EX_LAYERED|win32.WS_EX_TOPMOST|win32.WS_EX_TOOLWINDOW|win32.WS_EX_NOACTIVATE) {
+	if iconShown && o.window(&o.handle, "NineDeckHandle", win32.WS_EX_LAYERED|win32.WS_EX_TOPMOST|win32.WS_EX_TOOLWINDOW|win32.WS_EX_NOACTIVATE) {
 		if !o.hDragging {
 			r := o.handleRect
 			win32.SetWindowPos(o.handle, win32.HWND_TOPMOST, ri(r.L), ri(r.T), ri(r.W()), ri(r.H()), win32.SWP_NOACTIVATE|win32.SWP_SHOWWINDOW)
@@ -292,7 +292,7 @@ func (o *Overlay) render() {
 	}
 
 	// Deck.
-	if deckShown && o.window(&o.deck, "NumDeckOverlay", win32.WS_EX_LAYERED|win32.WS_EX_TOPMOST|win32.WS_EX_TOOLWINDOW|win32.WS_EX_NOACTIVATE) {
+	if deckShown && o.window(&o.deck, "NineDeckOverlay", win32.WS_EX_LAYERED|win32.WS_EX_TOPMOST|win32.WS_EX_TOOLWINDOW|win32.WS_EX_NOACTIVATE) {
 		win32.SetExStyleBit(o.deck, win32.WS_EX_TRANSPARENT, !o.interactive)
 		if !o.resizing {
 			o.deckRect = deck
@@ -707,7 +707,7 @@ func (o *Overlay) paintHandle(hwnd uintptr) {
 	u := func(v float64) int32 { return o.us(v) }
 	c.Fill(win32.RECT{Right: c.W, Bottom: c.H}, tabKey)
 
-	// The NumDeck icon: a violet gradient tile with a 3×3 grid. It grows a
+	// The NineDeck icon: a violet gradient tile with a 3×3 grid. It grows a
 	// little when hovered or open, and turns red when a key fails.
 	lw := u(20)
 	switch {

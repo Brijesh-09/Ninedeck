@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"numdeck/internal/platform"
+	"ninedeck/internal/platform"
 )
 
 // Built-in action type names.
@@ -656,14 +656,14 @@ func wait() Handler {
 func aiVoice() Handler {
 	return &fn{
 		meta: Meta{Type: TypeAIVoice, Name: "AI voice launcher", Category: CatAI, Icon: "Mic",
-			Description: osText("Open an AI app or site, wait for it, then press its voice shortcut or start Windows voice typing. NumDeck can confirm the shortcut was sent, not that voice mode started.",
-				"Open an AI app or site, wait for it, then press its voice shortcut. NumDeck can confirm the shortcut was sent, not that voice mode started."),
+			Description: osText("Open an AI app or site, wait for it, then press its voice shortcut or start Windows voice typing. NineDeck can confirm the shortcut was sent, not that voice mode started.",
+				"Open an AI app or site, wait for it, then press its voice shortcut. NineDeck can confirm the shortcut was sent, not that voice mode started."),
 			Fields: []Field{
 				{Key: "target", Label: "AI app or URL", Type: FieldApp, Placeholder: osText("https://chatgpt.com or path to app", "https://chatgpt.com, ChatGPT or Claude"),
 					Help: "Leave empty to use only the shortcut / voice typing."},
 				{Key: "launchDelayMs", Label: "Wait before shortcut (ms)", Type: FieldNumber, Default: 2500.0, Min: f(0), Max: f(60000)},
 				{Key: "shortcut", Label: "Voice shortcut in that app", Type: FieldHotkey, Placeholder: "e.g. the app's push-to-talk shortcut",
-					Help: "Use the shortcut the app documents for voice mode; NumDeck sends it to the focused window."},
+					Help: "Use the shortcut the app documents for voice mode; NineDeck sends it to the focused window."},
 				{Key: "voiceTyping", Label: "Start Windows voice typing (Win+H)", Type: FieldBool, Default: false, OS: platform.Windows},
 			}},
 		validate: func(c Cfg) error {

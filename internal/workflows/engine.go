@@ -10,8 +10,8 @@ import (
 	"sync"
 	"time"
 
-	"numdeck/internal/actions"
-	"numdeck/internal/storage"
+	"ninedeck/internal/actions"
+	"ninedeck/internal/storage"
 )
 
 // DefaultTimeout bounds a workflow whose TimeoutSec is 0.

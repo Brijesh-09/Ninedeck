@@ -5,9 +5,9 @@ package keyboard
 import (
 	"sync"
 
-	"numdeck/internal/platform"
-	"numdeck/internal/platform/macos"
-	"numdeck/internal/platform/win32"
+	"ninedeck/internal/platform"
+	"ninedeck/internal/platform/macos"
+	"ninedeck/internal/platform/win32"
 )
 
 // Hotkeys registers global shortcuts with Carbon's RegisterEventHotKey,

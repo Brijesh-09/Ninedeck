@@ -1,4 +1,4 @@
-// Native macOS services for NumDeck. Compiled by cgo (manual reference
+// Native macOS services for NineDeck. Compiled by cgo (manual reference
 // counting). See native.h for the contract.
 #import <objc/runtime.h>
 #import <Cocoa/Cocoa.h>
@@ -280,7 +280,7 @@ void nd_status_set(int active, const char *tooltip, const char *menu) {
             NSImage *img = nil;
             if (@available(macOS 11.0, *)) {
                 img = [NSImage imageWithSystemSymbolName:(active ? @"square.grid.3x3.fill" : @"square.grid.3x3")
-                                accessibilityDescription:@"NumDeck"];
+                                accessibilityDescription:@"NineDeck"];
             }
             if (img) {
                 [img setTemplate:YES];
@@ -292,7 +292,7 @@ void nd_status_set(int active, const char *tooltip, const char *menu) {
             gStatus.button.toolTip = tip;
             gStatus.button.alphaValue = active ? 1.0 : 0.55;
 
-            NSMenu *m = [[[NSMenu alloc] initWithTitle:@"NumDeck"] autorelease];
+            NSMenu *m = [[[NSMenu alloc] initWithTitle:@"NineDeck"] autorelease];
             m.autoenablesItems = NO;
             for (NSString *line in [spec componentsSeparatedByString:@"\n"]) {
                 if (line.length == 0) continue;
@@ -662,7 +662,7 @@ static NSRect cellRect(int i) {
 
 // ----- handle
 //
-// The tab is just the NumDeck icon floating at the screen edge, on a fully
+// The tab is just the NineDeck icon floating at the screen edge, on a fully
 // transparent window (clicks outside the icon pass through). It grows a
 // little and glows when hovered, dragged or while the deck is open.
 
@@ -882,7 +882,7 @@ void nd_overlay_render(const char *json) {
                     gHandle.hasShadow = NO; // the icon draws its own shadow
                     gHandle.level = NSStatusWindowLevel + 1; // above the deck, whose header it sits in
                     gHandleView = [[NDHandleView alloc] initWithFrame:(NSRect){NSZeroPoint, f.size}];
-                    gHandleView.toolTip = @"NumDeck: click to open or minimise the deck, drag to move";
+                    gHandleView.toolTip = @"NineDeck: click to open or minimise the deck, drag to move";
                     gHandle.contentView = gHandleView;
                 }
                 gHandleView.model = h;

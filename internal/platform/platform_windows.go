@@ -15,11 +15,11 @@ import (
 
 	"golang.org/x/sys/windows"
 
-	"numdeck/internal/platform/win32"
+	"ninedeck/internal/platform/win32"
 )
 
 // InjectedMarker must match keyboard.InjectedMarker; duplicated to avoid an
-// import cycle. Events carrying it are ignored by NumDeck's hook.
+// import cycle. Events carrying it are ignored by NineDeck's hook.
 const InjectedMarker uintptr = 0x4E554D44
 
 type winPlatform struct {

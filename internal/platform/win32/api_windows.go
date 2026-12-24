@@ -495,7 +495,7 @@ func MonitorDPI(hmon uintptr) uint32 {
 }
 
 // SendKeyboardInputs sends key events atomically, tagged with marker in
-// dwExtraInfo so NumDeck's own hook ignores them.
+// dwExtraInfo so NineDeck's own hook ignores them.
 func SendKeyboardInputs(events []KeyEvent, marker uintptr) error {
 	if len(events) == 0 {
 		return nil

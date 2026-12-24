@@ -271,7 +271,7 @@ export function KeyEditor() {
           <Button variant="destructive" onClick={() => api.cancelRun(runId!)}><Square />Cancel run</Button>
         ) : (
           <Button variant="secondary" disabled={a.steps.length === 0 || Boolean(error)}
-            title="Runs the steps now. Keyboard actions go to the focused window, which is NumDeck while you test from here."
+            title="Runs the steps now. Keyboard actions go to the focused window, which is NineDeck while you test from here."
             onClick={async () => {
               const id = await call(api.testAssignment(a));
               if (id) setRunId(id);

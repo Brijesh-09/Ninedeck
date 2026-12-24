@@ -1,10 +1,12 @@
 # Push a tag such as v1.0.0 to build, test and publish a release.
-# "Run workflow" does the same build and tests without publishing anything.
+# "Run workflow", or a push to a branch named release-check/…, does the same build
+# and tests without publishing anything.
 name: Release
 
 on:
   push:
     tags: ["v*.*.*"]
+    branches: ["release-check/**"]
   workflow_dispatch:
 
 permissions:
@@ -50,34 +52,63 @@ jobs:
         shell: pwsh
         run: |
           New-Item dist -ItemType Directory | Out-Null
-          Copy-Item build/bin/NumDeck.exe dist/NumDeck.exe
-          Copy-Item build/bin/NumDeck-amd64-installer.exe dist/NumDeck-Setup.exe
+          Copy-Item build/bin/NineDeck.exe dist/NineDeck.exe
+          Copy-Item build/bin/NineDeck-amd64-installer.exe dist/NineDeck-Setup.exe
       - name: Install, start, upgrade and uninstall silently
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $dir = "$env:LOCALAPPDATA\Programs\NumDeck"
-          $key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\NumDeckNumDeck'
+          $dir = "$env:LOCALAPPDATA\Programs\NineDeck"
+          $key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\NineDeckNineDeck'
           function Setup {
-            $p = Start-Process dist/NumDeck-Setup.exe /S -Wait -PassThru
+            $p = Start-Process dist/NineDeck-Setup.exe /S -Wait -PassThru
             if ($p.ExitCode -ne 0) { throw "installer exited with $($p.ExitCode)" }
           }
           Setup
-          if (-not (Test-Path "$dir\NumDeck.exe")) { throw 'NumDeck.exe was not installed' }
+          if (-not (Test-Path "$dir\NineDeck.exe")) { throw 'NineDeck.exe was not installed' }
           $v = (Get-ItemProperty $key).DisplayVersion
           if ($v -ne '${{ needs.version.outputs.version }}') { throw "registered version is $v" }
 
-          Start-Process "$dir\NumDeck.exe"
+          Start-Process "$dir\NineDeck.exe"
           Start-Sleep 10
-          if (-not (Get-Process NumDeck -ErrorAction SilentlyContinue)) { throw 'NumDeck did not stay running' }
+          if (-not (Get-Process NineDeck -ErrorAction SilentlyContinue)) { throw 'NineDeck did not stay running' }
 
           Setup   # over the running copy, like an upgrade
-          if (Get-Process NumDeck -ErrorAction SilentlyContinue) { throw 'the old copy is still running' }
+          if (Get-Process NineDeck -ErrorAction SilentlyContinue) { throw 'the old copy is still running' }
 
           Start-Process "$dir\uninstall.exe" /S -Wait
-          for ($i = 0; $i -lt 20 -and (Test-Path "$dir\NumDeck.exe"); $i++) { Start-Sleep 1 }
-          if (Test-Path "$dir\NumDeck.exe") { throw 'uninstall left NumDeck.exe behind' }
+          for ($i = 0; $i -lt 20 -and (Test-Path "$dir\NineDeck.exe"); $i++) { Start-Sleep 1 }
+          if (Test-Path "$dir\NineDeck.exe") { throw 'uninstall left NineDeck.exe behind' }
           if (Test-Path $key) { throw 'uninstall left its registry entry behind' }
+      - name: Replace NumDeck 1.0.0, the app's old name
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $old = "$env:LOCALAPPDATA\Programs\NumDeck"; $new = "$env:LOCALAPPDATA\Programs\NineDeck"
+          Remove-Item "$env:LOCALAPPDATA\NineDeck" -Recurse -Force -ErrorAction SilentlyContinue
+          Invoke-WebRequest "https://github.com/${{ github.repository }}/releases/download/v1.0.0/NumDeck-Setup.exe" -OutFile old.exe
+          if ((Get-FileHash old.exe).Hash -ne '112A93E782A75600665388EE64DF526432CB57921C0B0FE2F5644029971304DE') { throw 'unexpected NumDeck installer' }
+          Start-Process ./old.exe /S -Wait
+          # Settings as NumDeck left them, with one profile renamed so we can recognise it.
+          Start-Process "$old\NumDeck.exe"; Start-Sleep 10
+          Stop-Process -Name NumDeck -Force; Start-Sleep 1
+          $config = "$env:LOCALAPPDATA\NumDeck\config.json"
+          $text = [IO.File]::ReadAllText($config)
+          if (-not $text.Contains('Productivity')) { throw 'NumDeck wrote no profiles' }
+          [IO.File]::WriteAllText($config, $text.Replace('Productivity', 'CarriedOver'))
+          Start-Process "$old\NumDeck.exe"; Start-Sleep 5   # installing over a running copy
+
+          $p = Start-Process dist/NineDeck-Setup.exe /S -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "installer exited with $($p.ExitCode)" }
+          if (Get-Process NumDeck -ErrorAction SilentlyContinue) { throw 'NumDeck is still running' }
+          if (Test-Path $old) { throw "NumDeck's folder is still there" }
+          if (Test-Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\NumDeckNumDeck') { throw 'NumDeck is still registered' }
+          if (-not (Test-Path $config)) { throw 'the old settings were deleted' }
+
+          Start-Process "$new\NineDeck.exe"; Start-Sleep 10
+          if (-not (Get-Process NineDeck -ErrorAction SilentlyContinue)) { throw 'NineDeck did not stay running' }
+          if (-not [IO.File]::ReadAllText("$env:LOCALAPPDATA\NineDeck\config.json").Contains('CarriedOver')) { throw 'profiles were not carried over' }
+          Stop-Process -Name NineDeck -Force
       - uses: actions/upload-artifact@v4
         with: { name: windows, path: dist/, if-no-files-found: error }
 
@@ -100,11 +131,11 @@ jobs:
           npm test --prefix frontend
       - name: Check and zip
         run: |
-          app=build/bin/NumDeck.app
+          app=build/bin/NineDeck.app
           codesign --verify --deep --strict "$app"
-          test "$(lipo -archs "$app/Contents/MacOS/NumDeck" | wc -w | tr -d ' ')" = 2
+          test "$(lipo -archs "$app/Contents/MacOS/NineDeck" | wc -w | tr -d ' ')" = 2
           mkdir dist
-          ditto -c -k --keepParent "$app" dist/NumDeck-macOS.zip
+          ditto -c -k --keepParent "$app" dist/NineDeck-macOS.zip
       - uses: actions/upload-artifact@v4
         with: { name: macos, path: dist/, if-no-files-found: error }
 
@@ -141,8 +172,8 @@ jobs:
         with: { name: release, path: . }
       - name: Publish the GitHub release
         run: |
-          gh release create "v$VERSION" --verify-tag --title "NumDeck $VERSION" --generate-notes \
-            dist/NumDeck-Setup.exe dist/NumDeck.exe dist/NumDeck-macOS.zip dist/SHA256SUMS.txt
+          gh release create "v$VERSION" --verify-tag --title "NineDeck $VERSION" --generate-notes \
+            dist/NineDeck-Setup.exe dist/NineDeck.exe dist/NineDeck-macOS.zip dist/SHA256SUMS.txt
       - name: Update the Homebrew and Scoop manifests
         run: |
           git config user.name "github-actions[bot]"

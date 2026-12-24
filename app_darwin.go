@@ -6,8 +6,8 @@ import (
 	"errors"
 	"time"
 
-	"numdeck/internal/platform"
-	"numdeck/internal/platform/macos"
+	"ninedeck/internal/platform"
+	"ninedeck/internal/platform/macos"
 )
 
 const accessibilityPane = "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility"
@@ -40,7 +40,7 @@ func (a *App) watchAccessibility() {
 	}
 }
 
-// activateApp brings NumDeck to the front (it may be hidden with ⌘H or by
+// activateApp brings NineDeck to the front (it may be hidden with ⌘H or by
 // closing the window).
 func activateApp() { macos.Activate() }
 
@@ -53,6 +53,6 @@ func (a *App) RequestAccessibility() {
 	_ = platform.RunOpen("", accessibilityPane)
 }
 
-// watchWindow follows the NumDeck window being closed (it only hides on
+// watchWindow follows the NineDeck window being closed (it only hides on
 // macOS), minimised or reopened, which Wails doesn't report.
 func (a *App) watchWindow() { macos.WatchWindows(a.setWindowVisible) }

@@ -14,9 +14,9 @@ import (
 	"strings"
 	"sync"
 
-	"numdeck/internal/actions"
-	"numdeck/internal/platform"
-	"numdeck/internal/storage"
+	"ninedeck/internal/actions"
+	"ninedeck/internal/platform"
+	"ninedeck/internal/storage"
 )
 
 func newID() string {
@@ -461,7 +461,10 @@ type exportDoc struct {
 	Profiles      []*storage.Profile `json:"profiles"`
 }
 
-const exportFormat = "numdeck-profiles"
+const (
+	exportFormat    = "ninedeck-profiles"
+	oldExportFormat = "numdeck-profiles" // written before 1.1, still imported
+)
 
 // Export serialises the given profiles (all if ids is empty).
 func (m *Manager) Export(ids []string) ([]byte, error) {
@@ -498,17 +501,17 @@ const MaxImportBytes = 2 << 20
 func (m *Manager) Import(data []byte) (ImportReport, error) {
 	var rep ImportReport
 	if len(data) > MaxImportBytes {
-		return rep, errors.New("file is too large to be a NumDeck profile export")
+		return rep, errors.New("file is too large to be a NineDeck profile export")
 	}
 	var doc exportDoc
 	if err := json.Unmarshal(data, &doc); err != nil {
 		return rep, fmt.Errorf("not a valid profile file: %w", err)
 	}
-	if doc.Format != exportFormat {
-		return rep, errors.New("not a NumDeck profile export")
+	if doc.Format != exportFormat && doc.Format != oldExportFormat {
+		return rep, errors.New("not a NineDeck profile export")
 	}
 	if doc.SchemaVersion > storage.SchemaVersion {
-		return rep, errors.New("this file was made by a newer NumDeck")
+		return rep, errors.New("this file was made by a newer NineDeck")
 	}
 	if doc.SchemaVersion < storage.SchemaVersion {
 		// Reuse config migrations by wrapping the profiles in a config doc.

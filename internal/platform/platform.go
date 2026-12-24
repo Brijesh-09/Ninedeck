@@ -1,4 +1,4 @@
-// Package platform abstracts the OS services NumDeck actions need. Windows
+// Package platform abstracts the OS services NineDeck actions need. Windows
 // uses Win32 APIs, macOS uses Quartz event services and LaunchServices; other
 // OSes get a stub that returns ErrUnsupported so logic can be tested anywhere.
 package platform
@@ -9,7 +9,7 @@ import (
 	"runtime"
 )
 
-// Operating systems NumDeck supports.
+// Operating systems NineDeck supports.
 const (
 	Windows = "windows"
 	MacOS   = "darwin"

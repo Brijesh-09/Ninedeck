@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"numdeck/internal/platform"
+	"ninedeck/internal/platform"
 )
 
 // HotkeyBinding binds a chord string to a callback.

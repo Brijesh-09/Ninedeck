@@ -1,6 +1,6 @@
 package keyboard
 
-import "numdeck/internal/platform"
+import "ninedeck/internal/platform"
 
 // Quartz event flag masks (CGEventFlags).
 const (
@@ -25,7 +25,7 @@ func (e *Engine) SyncMacModifiers(flags uint64) {
 
 // DecideMac is Decide for a macOS key event (key code from
 // kCGKeyboardEventKeycode). The keypad's Clear key, which is where Num Lock
-// sits and what a PC keyboard's Num Lock sends on a Mac, toggles NumDeck's
+// sits and what a PC keyboard's Num Lock sends on a Mac, toggles NineDeck's
 // soft Num Lock. Returns true to swallow the event. Hook thread only.
 func (e *Engine) DecideMac(code uint16, down bool, flags uint64, injected bool) bool {
 	if injected {

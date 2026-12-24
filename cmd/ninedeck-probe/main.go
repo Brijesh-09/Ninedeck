@@ -1,11 +1,11 @@
 //go:build windows
 
-// numdeck-probe is the Phase 1 feasibility prototype: a console program that
-// installs NumDeck's keyboard engine without any UI so the interception
+// ninedeck-probe is the Phase 1 feasibility prototype: a console program that
+// installs NineDeck's keyboard engine without any UI so the interception
 // behaviour can be validated on a real Windows machine.
 //
-//	go build -o numdeck-probe.exe ./cmd/numdeck-probe
-//	numdeck-probe.exe            (Ctrl+C to quit and release the hook)
+//	go build -o ninedeck-probe.exe ./cmd/ninedeck-probe
+//	ninedeck-probe.exe            (Ctrl+C to quit and release the hook)
 //
 // With Num Lock on, keypad 1-9 are swallowed and logged; keypad 1 also opens
 // https://example.com in the default browser. Num Lock off, the number row,
@@ -19,9 +19,9 @@ import (
 	"os"
 	"os/signal"
 
-	"numdeck/internal/keyboard"
-	"numdeck/internal/platform"
-	"numdeck/internal/platform/win32"
+	"ninedeck/internal/keyboard"
+	"ninedeck/internal/platform"
+	"ninedeck/internal/platform/win32"
 )
 
 func main() {

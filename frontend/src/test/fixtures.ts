@@ -54,6 +54,6 @@ export function appState(): AppState {
       },
     },
     numLock: true, shortcutActive: true, bypassUntil: 0, hookInstalled: true, needsPermission: false, nativeError: "", hotkeyErrors: {},
-    loadWarning: "", startupEnabled: false, platform: "windows", version: "1.0.0", running: {}, dataDir: "C:\\NumDeck",
+    loadWarning: "", startupEnabled: false, platform: "windows", version: "1.0.0", running: {}, dataDir: "C:\\NineDeck",
   };
 }

@@ -3,7 +3,7 @@
 // There are two native windows, drawn without a WebView (GDI on Windows,
 // AppKit on macOS), and neither ever takes focus:
 //
-//   - the handle: a small NumDeck tab docked to a screen edge. Clicking it
+//   - the handle: a small NineDeck tab docked to a screen edge. Clicking it
 //     opens or closes the deck; dragging it moves it to another edge.
 //   - the deck: the 3×3 grid of the active profile's keys, beside the
 //     handle. Its keys can be clicked, and a corner grip resizes it.
@@ -12,7 +12,7 @@
 // and lets clicks pass through, as in earlier versions.
 package overlay
 
-import "numdeck/internal/storage"
+import "ninedeck/internal/storage"
 
 // Cell is one key in the overlay.
 type Cell struct {

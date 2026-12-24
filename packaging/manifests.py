@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Package-manager manifests for a NumDeck release (standard library only).
+"""Package-manager manifests for a NineDeck release (standard library only).
 
   manifests.py check 1.0.0
       Fail unless wails.json, appinfo.go and package.json all say 1.0.0.
@@ -7,8 +7,8 @@
   manifests.py render 1.0.0 --dist dist --out .
       Hash the files in dist and write:
         dist/SHA256SUMS.txt
-        <out>/Casks/numdeck.rb        Homebrew (this repo is the tap)
-        <out>/bucket/numdeck.json     Scoop (this repo is the bucket)
+        <out>/Casks/ninedeck.rb        Homebrew (this repo is the tap)
+        <out>/bucket/ninedeck.json     Scoop (this repo is the bucket)
         <out>/packaging/winget/*.yaml WinGet (submitted to microsoft/winget-pkgs)
 
 The release workflow runs both. Don't edit the generated files by hand.
@@ -22,11 +22,11 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-REPO = "https://github.com/Brijesh-09/Numdeck"
-SITE = "https://numdeck-tau.vercel.app/"
+REPO = "https://github.com/Brijesh-09/NineDeck"
+SITE = "https://ninedeck.vercel.app/"
 DESC = "Turn the numeric keypad into a shortcut deck"
-EXE, SETUP, MAC = "NumDeck.exe", "NumDeck-Setup.exe", "NumDeck-macOS.zip"
-WINGET_ID = "Brijesh-09.NumDeck"
+EXE, SETUP, MAC = "NineDeck.exe", "NineDeck-Setup.exe", "NineDeck-macOS.zip"
+WINGET_ID = "Brijesh-09.NineDeck"
 WINGET_SCHEMA = "1.28.0"
 
 
@@ -45,42 +45,42 @@ def check(version):
 
 
 def cask(version, sha, url):
-    return f'''cask "numdeck" do
+    return f'''cask "ninedeck" do
   version "{version}"
   sha256 "{sha}"
 
   url "{url}"
-  name "NumDeck"
+  name "NineDeck"
   desc "{DESC}"
   homepage "{SITE}"
 
   depends_on :macos
 
-  app "NumDeck.app"
+  app "NineDeck.app"
 
-  uninstall quit: "app.numdeck"
+  uninstall quit: "app.ninedeck"
 
-  zap launchctl: "app.numdeck.launcher",
+  zap launchctl: "app.ninedeck.launcher",
       trash:     [
-        "~/Library/Application Support/NumDeck",
-        "~/Library/LaunchAgents/app.numdeck.launcher.plist",
+        "~/Library/Application Support/NineDeck",
+        "~/Library/LaunchAgents/app.ninedeck.launcher.plist",
       ]
 
   caveats <<~EOS
-    NumDeck is not notarized by Apple yet, so macOS blocks the first launch.
+    NineDeck is not notarized by Apple yet, so macOS blocks the first launch.
     Open it once, then choose "Open Anyway" in
       System Settings > Privacy & Security
 
-    The keypad needs NumDeck switched on under
+    The keypad needs NineDeck switched on under
       System Settings > Privacy & Security > Accessibility
-    After an upgrade, remove NumDeck from that list and add it again.
+    After an upgrade, remove NineDeck from that list and add it again.
   EOS
 end
 '''
 
 
 def scoop(version, sha, base):
-    stop = "Stop-Process -Name NumDeck -Force -ErrorAction SilentlyContinue"
+    stop = "Stop-Process -Name NineDeck -Force -ErrorAction SilentlyContinue"
     run_key = r"HKCU:\Software\Microsoft\Windows\CurrentVersion\Run"
     return json.dumps({
         "version": version,
@@ -88,16 +88,16 @@ def scoop(version, sha, base):
         "homepage": SITE,
         "license": "MIT",
         "notes": [
-            "NumDeck needs the Microsoft Edge WebView2 runtime (included with Windows 11).",
-            "Profiles are stored in %LOCALAPPDATA%\\NumDeck and are kept when you uninstall.",
+            "NineDeck needs the Microsoft Edge WebView2 runtime (included with Windows 11).",
+            "Profiles are stored in %LOCALAPPDATA%\\NineDeck and are kept when you uninstall.",
         ],
         "architecture": {"64bit": {"url": f"{base}/{EXE}", "hash": sha}},
         "pre_install": stop,
-        "shortcuts": [[EXE, "NumDeck"]],
+        "shortcuts": [[EXE, "NineDeck"]],
         "uninstaller": {"script": [
             stop,
             # Scoop also runs this on update, when start at sign-in must survive.
-            f"if ($cmd -eq 'uninstall') {{ Remove-ItemProperty -Path '{run_key}' -Name NumDeck -ErrorAction SilentlyContinue }}",
+            f"if ($cmd -eq 'uninstall') {{ Remove-ItemProperty -Path '{run_key}' -Name NineDeck -ErrorAction SilentlyContinue }}",
         ]},
         "checkver": {"github": REPO},
         "autoupdate": {
@@ -120,7 +120,7 @@ MinimumOSVersion: 10.0.17763.0
 InstallerType: nullsoft
 Scope: user
 UpgradeBehavior: install
-ProductCode: NumDeckNumDeck
+ProductCode: NineDeckNineDeck
 ReleaseDate: {datetime.date.today().isoformat()}
 Dependencies:
   PackageDependencies:
@@ -131,16 +131,16 @@ Installers:
   InstallerSha256: {sha.upper()}
 """),
         f"{WINGET_ID}.locale.en-US.yaml": doc("defaultLocale", f"""PackageLocale: en-US
-Publisher: NumDeck
+Publisher: NineDeck
 PublisherUrl: {SITE}
 PublisherSupportUrl: {REPO}/issues
-PackageName: NumDeck
+PackageName: NineDeck
 PackageUrl: {SITE}
 License: MIT
 LicenseUrl: {REPO}/blob/main/LICENSE
 ShortDescription: {DESC}.
 Description: Keypad keys 1-9 open apps and websites, control media, type text or run multi-step workflows. Profiles, global hotkeys and a small deck that floats on the screen edge.
-Moniker: numdeck
+Moniker: ninedeck
 Tags:
 - keyboard
 - macro
@@ -159,8 +159,8 @@ def render(version, dist, out, base):
     # The cask keeps #{version} in its URL, as Homebrew's style expects.
     mac_url = f"{base}/{MAC}".replace(f"v{version}", "v#{version}")
     files = {
-        "Casks/numdeck.rb": cask(version, sums[MAC], mac_url),
-        "bucket/numdeck.json": scoop(version, sums[EXE], base),
+        "Casks/ninedeck.rb": cask(version, sums[MAC], mac_url),
+        "bucket/ninedeck.json": scoop(version, sums[EXE], base),
         **{f"packaging/winget/{n}": t for n, t in winget(version, sums[SETUP], base).items()},
     }
     for name, text in files.items():

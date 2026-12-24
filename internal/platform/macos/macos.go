@@ -1,6 +1,6 @@
 //go:build darwin
 
-// Package macos wraps NumDeck's native macOS services (native.m): Quartz
+// Package macos wraps NineDeck's native macOS services (native.m): Quartz
 // event posting and the keyboard event tap, Carbon global hotkeys, the menu
 // bar status item, the overlay panel and notifications.
 //
@@ -27,7 +27,7 @@ import (
 	"unsafe"
 )
 
-// Marker is stored in kCGEventSourceUserData of every event NumDeck posts.
+// Marker is stored in kCGEventSourceUserData of every event NineDeck posts.
 const Marker = int64(C.ND_MARKER)
 
 // Quartz event flag masks.
@@ -39,9 +39,9 @@ const (
 )
 
 // ErrNoAccessibility means macOS has not granted the Accessibility permission.
-var ErrNoAccessibility = errors.New("NumDeck needs the Accessibility permission: System Settings → Privacy & Security → Accessibility")
+var ErrNoAccessibility = errors.New("NineDeck needs the Accessibility permission: System Settings → Privacy & Security → Accessibility")
 
-// AccessibilityTrusted reports whether NumDeck may observe and post keyboard
+// AccessibilityTrusted reports whether NineDeck may observe and post keyboard
 // events. With prompt, macOS shows its permission dialog (once per launch).
 func AccessibilityTrusted(prompt bool) bool {
 	p := C.int(0)
@@ -51,7 +51,7 @@ func AccessibilityTrusted(prompt bool) bool {
 	return C.nd_ax_trusted(p) != 0
 }
 
-// Activate unhides NumDeck and brings it to the front.
+// Activate unhides NineDeck and brings it to the front.
 func Activate() { C.nd_app_activate() }
 
 // MajorVersion returns the macOS major version (14 = Sonoma, 15 = Sequoia...).

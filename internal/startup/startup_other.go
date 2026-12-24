@@ -15,3 +15,6 @@ func Set(enabled bool) error {
 
 // Enabled is always false off Windows.
 func Enabled() bool { return false }
+
+// RemoveOld does nothing off Windows and macOS.
+func RemoveOld() error { return nil }

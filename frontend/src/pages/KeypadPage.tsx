@@ -95,7 +95,7 @@ export function KeypadPage() {
               <p className="flex items-center gap-2"><Keyboard className="size-3.5" />
                 {state.config.settings.keyboard.activationMode === "numlock"
                   ? (isMac(state.platform)
-                    ? "Shortcuts work while NumDeck is on. Press the keypad's Clear key to pause and type numbers."
+                    ? "Shortcuts work while NineDeck is on. Press the keypad's Clear key to pause and type numbers."
                     : "Shortcuts work while Num Lock is on. Turn Num Lock off to type numbers.")
                   : `Shortcuts work while shortcut mode is on (${displayChord(state.config.settings.keyboard.toggleHotkey, state.platform) || "toggle in the sidebar"}).`}
               </p>

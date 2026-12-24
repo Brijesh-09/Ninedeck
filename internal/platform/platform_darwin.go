@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"numdeck/internal/platform/macos"
+	"ninedeck/internal/platform/macos"
 )
 
 type macPlatform struct{}
@@ -187,7 +187,7 @@ func (p macPlatform) LockWorkstation() error {
 	return p.SendChord(Chord{Ctrl: true, Win: true, Key: 'Q'})
 }
 
-// PrepareCmd is a no-op: macOS processes started by NumDeck have no console.
+// PrepareCmd is a no-op: macOS processes started by NineDeck have no console.
 func (macPlatform) PrepareCmd(cmd *exec.Cmd, showWindow bool, rawCmdLine string) {}
 
 func (macPlatform) OSBuild() uint32 { return uint32(macos.MajorVersion()) }

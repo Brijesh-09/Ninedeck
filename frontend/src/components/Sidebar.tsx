@@ -67,7 +67,7 @@ export function Sidebar() {
             <span key={i} className={cn("rounded-[2px] bg-white", i === 4 ? "opacity-100" : "opacity-60")} />
           ))}
         </div>
-        <span className="font-display text-[15px] font-semibold tracking-tight">NumDeck</span>
+        <span className="font-display text-[15px] font-semibold tracking-tight">NineDeck</span>
       </div>
 
       <ProfileSwitcher />

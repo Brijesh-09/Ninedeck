@@ -3,7 +3,7 @@ package actions
 import (
 	"strings"
 
-	"numdeck/internal/platform"
+	"ninedeck/internal/platform"
 )
 
 // SplitArgs splits a command-line style string into arguments, honouring

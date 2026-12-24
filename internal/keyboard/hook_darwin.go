@@ -5,8 +5,8 @@ package keyboard
 import (
 	"log/slog"
 
-	"numdeck/internal/platform/macos"
-	"numdeck/internal/platform/win32"
+	"ninedeck/internal/platform/macos"
+	"ninedeck/internal/platform/win32"
 )
 
 // Hook is a Quartz keyboard event tap (CGEventTap at the session level). It

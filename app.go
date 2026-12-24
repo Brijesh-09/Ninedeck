@@ -16,17 +16,17 @@ import (
 
 	"github.com/wailsapp/wails/v2/pkg/runtime"
 
-	"numdeck/internal/actions"
-	"numdeck/internal/appinfo"
-	"numdeck/internal/keyboard"
-	"numdeck/internal/overlay"
-	"numdeck/internal/platform"
-	"numdeck/internal/platform/win32"
-	"numdeck/internal/profiles"
-	"numdeck/internal/startup"
-	"numdeck/internal/storage"
-	"numdeck/internal/tray"
-	"numdeck/internal/workflows"
+	"ninedeck/internal/actions"
+	"ninedeck/internal/appinfo"
+	"ninedeck/internal/keyboard"
+	"ninedeck/internal/overlay"
+	"ninedeck/internal/platform"
+	"ninedeck/internal/platform/win32"
+	"ninedeck/internal/profiles"
+	"ninedeck/internal/startup"
+	"ninedeck/internal/storage"
+	"ninedeck/internal/tray"
+	"ninedeck/internal/workflows"
 )
 
 // Event names emitted to the frontend.
@@ -77,7 +77,7 @@ type App struct {
 	wasActive       bool
 }
 
-// KeyEvent is emitted when a NumDeck key is pressed.
+// KeyEvent is emitted when a NineDeck key is pressed.
 type KeyEvent struct {
 	Key       string `json:"key"`
 	ProfileID string `json:"profileId"`
@@ -206,7 +206,7 @@ func (a *App) domReady(ctx context.Context) {
 	a.emitState()
 }
 
-// beforeClose keeps NumDeck running in the tray when the window is closed.
+// beforeClose keeps NineDeck running in the tray when the window is closed.
 func (a *App) beforeClose(ctx context.Context) bool {
 	if a.quitting.Load() {
 		return false
@@ -256,7 +256,7 @@ func (a *App) hideWindow() {
 	runtime.WindowHide(a.ctx)
 }
 
-// setWindowVisible records whether the NumDeck window is open; the docked
+// setWindowVisible records whether the NineDeck window is open; the docked
 // icon can hide while it is.
 func (a *App) setWindowVisible(v bool) {
 	a.mu.Lock()
@@ -403,7 +403,7 @@ func (a *App) updateTray() {
 	if p := c.Active(); p != nil {
 		name = p.Name
 	}
-	a.tray.SetState(a.eng.Active() && !a.needsPermission.Load(), fmt.Sprintf("NumDeck — %s (%s)", name, a.statusText()))
+	a.tray.SetState(a.eng.Active() && !a.needsPermission.Load(), fmt.Sprintf("NineDeck — %s (%s)", name, a.statusText()))
 }
 
 func (a *App) trayState() tray.MenuState {
@@ -487,7 +487,7 @@ func (a *App) emergencyDisable() {
 	a.log.Info("emergency disable")
 	a.ov.Hide()
 	k := a.cur.Load().Settings.Keyboard
-	a.tray.Notify("NumDeck shortcuts disabled", "Your keypad works normally. Re-enable from the tray menu or "+k.ToggleHotkey+".")
+	a.tray.Notify("NineDeck shortcuts disabled", "Your keypad works normally. Re-enable from the tray menu or "+k.ToggleHotkey+".")
 	a.modeChanged()
 }
 
@@ -710,8 +710,8 @@ func (a *App) ExportProfiles(ids []string) (string, error) {
 		return "", err
 	}
 	path, err := runtime.SaveFileDialog(a.ctx, runtime.SaveDialogOptions{
-		Title: "Export NumDeck profiles", DefaultFilename: "numdeck-profiles.json",
-		Filters: []runtime.FileFilter{{DisplayName: "NumDeck profiles (*.json)", Pattern: "*.json"}},
+		Title: "Export NineDeck profiles", DefaultFilename: "ninedeck-profiles.json",
+		Filters: []runtime.FileFilter{{DisplayName: "NineDeck profiles (*.json)", Pattern: "*.json"}},
 	})
 	if err != nil || path == "" {
 		return "", err
@@ -725,8 +725,8 @@ func (a *App) ExportProfiles(ids []string) (string, error) {
 // ImportProfiles reads profiles from a JSON file chosen by the user.
 func (a *App) ImportProfiles() (profiles.ImportReport, error) {
 	path, err := runtime.OpenFileDialog(a.ctx, runtime.OpenDialogOptions{
-		Title:   "Import NumDeck profiles",
-		Filters: []runtime.FileFilter{{DisplayName: "NumDeck profiles (*.json)", Pattern: "*.json"}},
+		Title:   "Import NineDeck profiles",
+		Filters: []runtime.FileFilter{{DisplayName: "NineDeck profiles (*.json)", Pattern: "*.json"}},
 	})
 	if err != nil || path == "" {
 		return profiles.ImportReport{}, err
@@ -798,7 +798,7 @@ func (a *App) GetDiagnostics() Diagnostics {
 	}
 }
 
-// Quit exits NumDeck, releasing the keyboard hook.
+// Quit exits NineDeck, releasing the keyboard hook.
 func (a *App) Quit() {
 	a.quitting.Store(true)
 	if a.ctx != nil {

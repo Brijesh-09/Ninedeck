@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"numdeck/internal/platform"
+	"ninedeck/internal/platform"
 )
 
 // osText picks the Windows or macOS wording for metadata, by the OS the
@@ -167,7 +167,7 @@ func shQuote(s string) string { return "'" + strings.ReplaceAll(s, "'", `'\''`) 
 // openInTerminal runs a shell command line in a new Terminal window via a
 // temporary .command file (no Automation permission needed).
 func openInTerminal(dir, commandLine string, keepOpen bool) (Result, error) {
-	f, err := os.CreateTemp("", "numdeck-*.command")
+	f, err := os.CreateTemp("", "ninedeck-*.command")
 	if err != nil {
 		return Result{}, err
 	}

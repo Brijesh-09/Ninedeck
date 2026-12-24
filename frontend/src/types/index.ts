@@ -43,7 +43,7 @@ export interface OverlaySettings {
   position: string;
   monitor: number;
   persistent: boolean;
-  /** Show the NumDeck handle on a screen edge; clicking it opens the deck. */
+  /** Show the NineDeck handle on a screen edge; clicking it opens the deck. */
   dock: boolean;
   dockEdge: "left" | "right" | "top" | "bottom";
   /** Position along the edge, 0 (start) to 1 (end). */

@@ -6,7 +6,7 @@ import (
 	"log/slog"
 	"sync"
 
-	"numdeck/internal/platform/win32"
+	"ninedeck/internal/platform/win32"
 )
 
 const (
@@ -40,7 +40,7 @@ type Tray struct {
 
 // New creates the tray (not yet shown).
 func New(loop *win32.Loop, cb Callbacks, log *slog.Logger) *Tray {
-	return &Tray{loop: loop, cb: cb, log: log, tooltip: "NumDeck"}
+	return &Tray{loop: loop, cb: cb, log: log, tooltip: "NineDeck"}
 }
 
 // Start adds the icon and wires its messages.
@@ -136,7 +136,7 @@ func (t *Tray) showMenu() {
 	}
 	m := win32.NewPopupMenu()
 	defer m.Destroy()
-	m.Item(cmdOpen, "Open NumDeck", false, false)
+	m.Item(cmdOpen, "Open NineDeck", false, false)
 	m.Separator()
 	m.Item(cmdToggle, "Shortcut mode enabled", st.Enabled, false)
 	m.Item(cmdOverlay, "Open or close the deck", false, false)
@@ -155,7 +155,7 @@ func (t *Tray) showMenu() {
 	m.Sub("Switch profile", sub)
 	m.Separator()
 	m.Item(cmdSettings, "Settings", false, false)
-	m.Item(cmdQuit, "Quit NumDeck", false, false)
+	m.Item(cmdQuit, "Quit NineDeck", false, false)
 
 	cmd := m.Track(t.loop.HostWindow())
 	switch {

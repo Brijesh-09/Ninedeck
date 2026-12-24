@@ -1,12 +1,12 @@
-// Native macOS services for NumDeck, implemented in native.m (Objective-C,
+// Native macOS services for NineDeck, implemented in native.m (Objective-C,
 // manual reference counting). Every function is safe to call from any
 // thread: AppKit work is dispatched to the main queue.
-#ifndef NUMDECK_NATIVE_H
-#define NUMDECK_NATIVE_H
+#ifndef NINEDECK_NATIVE_H
+#define NINEDECK_NATIVE_H
 
 #include <stdint.h>
 
-// Marker stored in kCGEventSourceUserData of every event NumDeck posts, so
+// Marker stored in kCGEventSourceUserData of every event NineDeck posts, so
 // its own event tap can ignore them ("NUMD").
 #define ND_MARKER 0x4E554D44
 

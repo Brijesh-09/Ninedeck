@@ -10,8 +10,8 @@ import (
 	"syscall"
 	"unsafe"
 
-	"numdeck/internal/platform"
-	"numdeck/internal/platform/win32"
+	"ninedeck/internal/platform"
+	"ninedeck/internal/platform/win32"
 )
 
 // Hook owns the WH_KEYBOARD_LL hook. It lives on the native loop thread:
@@ -114,7 +114,7 @@ func (h *Hook) uninstallOnThread() {
 
 // reinstall re-creates the hook. Windows may silently drop a low-level hook
 // (timeouts, secure desktop transitions); doing this on unlock/resume keeps
-// NumDeck working and clears any key state lost while the hook was away.
+// NineDeck working and clears any key state lost while the hook was away.
 func (h *Hook) reinstall(reason string) {
 	h.log.Info("reinstalling keyboard hook", "reason", reason)
 	h.uninstallOnThread()
@@ -131,7 +131,7 @@ func (h *Hook) syncNumLock() {
 	h.eng.SetNumLock(win32.GetKeyState(platform.VKNumLock)&1 != 0)
 }
 
-// Reinstall re-creates the hook on the loop thread. NumDeck calls it when
+// Reinstall re-creates the hook on the loop thread. NineDeck calls it when
 // shortcuts are switched on, as a user-reachable recovery if Windows dropped
 // the hook silently.
 func (h *Hook) Reinstall(reason string) {
