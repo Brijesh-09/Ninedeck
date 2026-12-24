@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.28.0.schema.json
+
+PackageIdentifier: Brijesh-09.NineDeck
+PackageVersion: 1.1.0
+PackageLocale: en-US
+Publisher: NineDeck
+PublisherUrl: https://ninedeck.vercel.app/
+PublisherSupportUrl: https://github.com/Brijesh-09/NineDeck/issues
+PackageName: NineDeck
+PackageUrl: https://ninedeck.vercel.app/
+License: MIT
+LicenseUrl: https://github.com/Brijesh-09/NineDeck/blob/main/LICENSE
+ShortDescription: Turn the numeric keypad into a shortcut deck.
+Description: Keypad keys 1-9 open apps and websites, control media, type text or run multi-step workflows. Profiles, global hotkeys and a small deck that floats on the screen edge.
+Moniker: ninedeck
+Tags:
+- keyboard
+- macro
+- numpad
+- productivity
+- shortcuts
+ReleaseNotesUrl: https://github.com/Brijesh-09/NineDeck/releases/tag/v1.1.0
+ManifestType: defaultLocale
+ManifestVersion: 1.28.0

@@ -1,0 +1,42 @@
+{
+    "version": "1.1.0",
+    "description": "Turn the numeric keypad into a shortcut deck.",
+    "homepage": "https://ninedeck.vercel.app/",
+    "license": "MIT",
+    "notes": [
+        "NineDeck needs the Microsoft Edge WebView2 runtime (included with Windows 11).",
+        "Profiles are stored in %LOCALAPPDATA%\\NineDeck and are kept when you uninstall."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Brijesh-09/NineDeck/releases/download/v1.1.0/NineDeck.exe",
+            "hash": "6d158be8731a4c8f79fe065d1a2ba716c59e1ef629fed10ca45a123f27beeca1"
+        }
+    },
+    "pre_install": "Stop-Process -Name NineDeck -Force -ErrorAction SilentlyContinue",
+    "shortcuts": [
+        [
+            "NineDeck.exe",
+            "NineDeck"
+        ]
+    ],
+    "uninstaller": {
+        "script": [
+            "Stop-Process -Name NineDeck -Force -ErrorAction SilentlyContinue",
+            "if ($cmd -eq 'uninstall') { Remove-ItemProperty -Path 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run' -Name NineDeck -ErrorAction SilentlyContinue }"
+        ]
+    },
+    "checkver": {
+        "github": "https://github.com/Brijesh-09/NineDeck"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Brijesh-09/NineDeck/releases/download/v$version/NineDeck.exe"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS.txt"
+        }
+    }
+}
