@@ -23,6 +23,26 @@
 [data-season=christmas] .hero { position: relative; background: var(--pine); color: #f6f1e6; }
 [data-season=christmas] .hero .wrap { position: relative; }
 .snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.puff { position: absolute; border-radius: 50%; background: #fff; pointer-events: none; z-index: 3; }
+[data-season=christmas] #keys { position: relative; }
+
+/* Snowdrifts where a green area meets the page below */
+[data-season=christmas] .hero::after, [data-season=christmas] .dark::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: clamp(34px, 5vw, 70px); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 70' preserveAspectRatio='none'%3E%3Cpath d='M0 40C120 8 260 6 400 32S680 62 820 28S1080 2 1200 30V70H0Z' fill='%23ffffff'/%3E%3Cpath d='M0 56C160 30 300 34 460 52S760 66 900 46S1110 34 1200 52V70H0Z' fill='%23f3f0e9'/%3E%3C/svg%3E") center / 100% 100% no-repeat; pointer-events: none; }
+[data-season=christmas] .hero .wrap { padding-bottom: clamp(110px, 13vw, 180px); }
+[data-season=christmas] #how { border-top: 0; }
+[data-season=christmas] .dark { position: relative; }
+[data-season=christmas] .dark .wrap { position: relative; padding-bottom: clamp(110px, 13vw, 180px); }
+[data-season=christmas] #workflow { border-top: 0; }
+
+/* Snow on buttons and cards */
+[data-season=christmas] .hero .btn, [data-season=christmas] .coffee { position: relative; }
+[data-season=christmas] .hero .btn::before, [data-season=christmas] .coffee::before { content: ""; position: absolute; left: -2px; right: -2px; top: -6px; height: 13px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 30' preserveAspectRatio='none'%3E%3Cpath d='M4 20C6 6 20 3 40 4C90 1 130 5 180 3C240 0 300 5 350 3C380 2 394 6 396 20C390 27 384 18 374 17C362 16 360 26 346 24C334 22 332 14 314 14C296 14 296 21 276 20C258 19 256 12 236 13C214 14 214 25 192 23C176 21 176 13 156 13C136 13 136 20 118 19C100 18 98 12 80 13C64 14 62 25 46 23C34 21 34 16 24 17C14 18 10 27 4 20Z' fill='%23fff'/%3E%3C/svg%3E") center / 100% 100% no-repeat; pointer-events: none; }
+[data-season=christmas] .coffee::before { top: -8px; height: 22px; filter: drop-shadow(0 1px 1px rgba(28,58,44,.25)); }
+
+/* Text pages: snow at the top only, fading out before the instructions */
+[data-season=christmas] .doc { position: relative; }
+[data-season=christmas] .doc > :not(.snow) { position: relative; }
+.doc > .snow { inset: 0 0 auto 50%; width: 100vw; height: 420px; margin-left: -50vw; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
 [data-season=christmas] .hero h1 em { color: var(--gold); }
 [data-season=christmas] .hero .lede { color: #e2ddcf; }
 [data-season=christmas] .hero .avail, [data-season=christmas] .hero .hint { color: #c3ccbf; }
